@@ -1,0 +1,15 @@
+# Etapa 6 - Limites
+# Troque "Sua vez" pela sua resposta, depois dos dois-pontos.
+# As linhas que comecam com # sao so comentario: nao precisa mexer.
+
+# o viés que estes dados têm  (opcoes: selecao | sobrevivencia | medicao)
+vies_presente: Sua vez
+
+# os dados usam semente fixa?  (opcoes: sim | nao)
+semente_fixa: Sua vez
+
+# gerar duas vezes dá o mesmo resultado?  (opcoes: sim | nao)
+reproduz_igual: Sua vez
+
+# o que conferir numa análise que a IA gerou  (escreva em uma linha)
+verificar_na_ia: Sua vez

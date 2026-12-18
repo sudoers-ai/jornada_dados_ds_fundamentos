@@ -1,0 +1,12 @@
+# Etapa 5 - O modelo bom demais
+# Troque "Sua vez" pela sua resposta, depois dos dois-pontos.
+# As linhas que comecam com # sao so comentario: nao precisa mexer.
+
+# as colunas que vazam o futuro  (uma lista separada por virgula)
+colunas_que_vazam: Sua vez
+
+# o AUC honesto, sem as colunas que vazam  (um numero)
+auc_honesto: Sua vez
+
+# por que o AUC era alto demais  (escreva em uma linha)
+explicacao: Sua vez

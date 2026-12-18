@@ -1,0 +1,12 @@
+# Etapa 3 - A régua: baseline e critério
+# Troque "Sua vez" pela sua resposta, depois dos dois-pontos.
+# As linhas que comecam com # sao so comentario: nao precisa mexer.
+
+# em que período medir o baseline  (opcoes: todos_os_pedidos | so_os_maduros)
+periodo_baseline: Sua vez
+
+# a acurácia do baseline (%)  (um numero)
+baseline_pct: Sua vez
+
+# o critério de sucesso (%)  (um numero)
+criterio_sucesso_pct: Sua vez

@@ -1,0 +1,9 @@
+# Etapa 2 - Os dados e as variáveis
+# Troque "Sua vez" pela sua resposta, depois dos dois-pontos.
+# As linhas que comecam com # sao so comentario: nao precisa mexer.
+
+# as variáveis que vêm do futuro  (uma lista separada por virgula)
+do_futuro: Sua vez
+
+# qual coluna é o alvo (o que se quer prever)  (opcoes: valor | comprou_de_novo_30d | segmento)
+alvo: Sua vez

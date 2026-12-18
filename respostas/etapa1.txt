@@ -1,0 +1,18 @@
+# Etapa 1 - Do pedido à pergunta
+# Troque "Sua vez" pela sua resposta, depois dos dois-pontos.
+# As linhas que comecam com # sao so comentario: nao precisa mexer.
+
+# a pergunta respondível  (opcoes: ia_para_vender_mais | recompra_30d | satisfacao_geral)
+pergunta: Sua vez
+
+# o indicador mensurável  (opcoes: uma_ia_boa | taxa_recompra_30d | mais_vendas)
+indicador: Sua vez
+
+# o prazo da previsão, em dias  (um numero)
+prazo_dias: Sua vez
+
+# a decisão que a previsão apoia  (escreva em uma linha)
+decisao: Sua vez
+
+# quem usa a decisão  (escreva em uma linha)
+publico: Sua vez

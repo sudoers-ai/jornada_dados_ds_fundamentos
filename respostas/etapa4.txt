@@ -1,0 +1,12 @@
+# Etapa 4 - Treino, validação e teste
+# Troque "Sua vez" pela sua resposta, depois dos dois-pontos.
+# As linhas que comecam com # sao so comentario: nao precisa mexer.
+
+# como dividir treino e teste  (opcoes: aleatoria | temporal)
+divisao: Sua vez
+
+# clientes nos dois lados na divisão aleatória  (um numero)
+clientes_vazados_aleatoria: Sua vez
+
+# a divisão temporal deixa data do futuro no treino?  (opcoes: sim | nao)
+vaza_no_teste_temporal: Sua vez
