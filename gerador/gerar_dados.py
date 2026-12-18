@@ -32,7 +32,7 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DADOS = os.path.join(RAIZ, "dados")
 
 SEMENTE = 42
-HOJE = date(2026, 9, 1)          # o "hoje" da foto dos dados; nada de date.today()
+HOJE = date(2026, 9, 1)          # o "hoje" da foto dos dados; constante fixa, sem relogio
 DIAS_HISTORICO = 180
 INICIO = HOJE - timedelta(days=DIAS_HISTORICO)
 N_CLIENTES = 400

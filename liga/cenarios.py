@@ -16,8 +16,8 @@ Cada chamado é uma pasta cenarios/<c>/:
                           criar_dados(trab), refs(trab), ARQUIVOS
 
 O aluno responde numa folha chamados/<c>.txt (igual às da trilha: troca
-"Sua vez" pela resposta). O repositório não sabe de moedas nem de relógio:
-isso é do app (a Jornada). O estado fica em .cenarios.json (fora do git).
+"Sua vez" pela resposta). O repositório não sabe de tokens. O relógio, o preço
+das dicas e os tokens de conhecimento são da Jornada. O estado fica em .cenarios.json (fora do git).
 """
 import datetime
 import hashlib

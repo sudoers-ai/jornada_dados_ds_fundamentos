@@ -1,6 +1,8 @@
 # 🧪 Liga Sudoers — Fundamentos de Data Science para Analytics e IA
 
-> Parte da **Jornada de Dados**. A primeira disciplina do MBA de Data Science: antes de
+<!-- JORNADA_NOME: pendente -->
+
+> Parte da **Jornada de Dados**. A primeira disciplina de Data Science: antes de
 > treinar qualquer modelo, aprender a **fazer a pergunta certa** e a **não se enganar** com
 > os dados.
 >
@@ -177,7 +179,7 @@ problema se resolve na **análise**: mexer nos dados da Liga não resolve, e a c
 percebe.
 
 > Quem é da Liga Sudoers (Os escolhidos) abre os chamados pela **Jornada**, na tela
-> **Meu trabalho**, onde cada chamado vale 🪙 moedas da Liga.
+> **Meu trabalho**, onde cada chamado vale 🪙 tokens de conhecimento.
 
 Para quem mantém o repositório: [como os chamados são feitos](./cenarios/README.md).
 
