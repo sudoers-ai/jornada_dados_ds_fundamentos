@@ -19,13 +19,19 @@ $(shell [ -f .env ] || cp .env.example .env 2>/dev/null)
 -include .env
 export PORTA_JUPYTER
 
-# versao da familia de imagens e do momento de dados (ciclo 2027.1)
-include liga.versao
-export FAMILIA MOMENTO
+# ---- familia de imagens e momento dos dados (peca comum: liga.mk) ----
+# Esta disciplina nao tem banco: o momento (a foto da loja) e entregue como
+# ARQUIVOS pelo servico liga-dados num volume so de leitura. Por isso o
+# "banco" da peca comum aponta para esse servico e esse volume.
+LIGA_SERVICO_DADOS := liga-dados
+LIGA_SERVICO_BANCO := liga-dados
+LIGA_VOLUME_BANCO  := momento
+# o momento instalado = a pasta que o volume carrega (ex. v1-padrao-2026-09)
+LIGA_CMD_MOMENTO   := $(DC) exec -T jupyter sh -c 'ls -1 /momento 2>/dev/null | head -1'
+include liga.mk
 
-.PHONY: ajuda verificar instalar subir carregar status derruba limpar logs consertar diagnostico \
+.PHONY: ajuda verificar subir carregar status derruba limpar logs consertar diagnostico \
         jupyter conferir progresso gabarito refazer cenario dica cenarios \
-        restaurar-momento conferir-momento atualizar liga-momento-instalado \
         testar-trilha testar-cenarios conferir-docs testar-docs \
         testar-sem-solucao testar-com-solucao
 
@@ -45,17 +51,11 @@ ajuda:  ## mostra esta ajuda
 verificar:   ## confere Docker, porta e memoria ANTES de subir
 	@bash scripts/verificar.sh
 
-instalar:    ## baixa a imagem da familia 2027.1 (separado de subir)
-	$(DC) pull
-	@echo "  imagem da familia pronta. Agora: make subir"
-
-subir:       ## sobe o JupyterLab e gera os dados da Liga na primeira vez
+subir: .liga.lock liga-aviso ## sobe o JupyterLab e gera os dados da Liga na primeira vez
 	$(DC) up -d
 	@echo "aguardando o container ficar pronto..."
 	@bash scripts/esperar.sh
 	@bash scripts/preparar.sh
-	@bash scripts/liga_momento.sh lock
-	@bash scripts/liga_momento.sh aviso
 	@echo ""
 	@echo "  Tudo no ar. Abra o JupyterLab: http://localhost:${PORTA_JUPYTER:-9141}"
 	@echo "  Primeira vez? Continue em trilha/01_do_pedido_a_pergunta/README.md"
@@ -84,19 +84,6 @@ consertar:   ## recria o container (NAO apaga nada)
 
 diagnostico: ## junta tudo que o instrutor precisa para te ajudar
 	@bash scripts/diagnostico.sh
-
-# ---------------------------------------------------------------- momento de dados
-restaurar-momento: ## apaga dados/*.csv e gera o momento de novo (SIM=1 pula a confirmacao)
-	@SIM=$(SIM) bash scripts/liga_momento.sh restaurar
-
-conferir-momento:  ## confere que os seus dados batem com o momento do curso
-	@bash scripts/liga_momento.sh conferir
-
-atualizar:   ## troca para a familia/momento novos (recusa com chamado aberto)
-	@bash scripts/liga_momento.sh atualizar
-
-liga-momento-instalado: ## imprime o momento que os seus dados guardam
-	@bash scripts/liga_momento.sh instalado
 
 # --------------------------------------------------------------- trabalho
 jupyter:     ## mostra o endereco do JupyterLab
@@ -152,17 +139,14 @@ conferir-docs: ## (manutencao) confere links, alvos make e notebooks
 
 testar-docs: ## (manutencao) confere docs + sentinela da familia de imagens
 	@python3 tests/conferir_docs.py
-	@if [ -f checar_familia.py ]; then python3 checar_familia.py; \
-	 else echo "  (sentinela checar_familia.py ainda nao copiada da familia comum)"; fi
+	@python3 checar_familia.py .
 
-testar-sem-solucao: ## (prova publica) etapas e chamados reprovam sem nada feito + docs
-	@bash scripts/esperar.sh
+testar-sem-solucao: subir ## (prova publica) etapas e chamados reprovam sem nada feito + docs
 	@$(NO_JUPYTER) python tests/testar_trilha.py
 	@$(NO_JUPYTER) python tests/testar_cenarios.py
 	@$(MAKE) --no-print-directory testar-docs
 
-testar-com-solucao: ## (prova privada) aplica SOLUCOES= e confere que aprovam e as erradas reprovam
+testar-com-solucao: subir ## (prova privada) aplica SOLUCOES= e confere que aprovam e as erradas reprovam
 	@test -n "$(SOLUCOES)" || (echo "uso: make testar-com-solucao SOLUCOES=<pasta>" && exit 1)
-	@bash scripts/esperar.sh
 	@rm -rf saida/solucoes; mkdir -p saida; cp -r "$(SOLUCOES)" saida/solucoes
 	@$(NO_JUPYTER) python tests/testar_cenarios.py --solucoes saida/solucoes; r=$?; rm -rf saida/solucoes; exit $r

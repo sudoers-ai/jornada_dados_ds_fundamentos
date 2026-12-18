@@ -1,29 +1,46 @@
 # ==========================================================================
 # Liga Sudoers - Fundamentos de Data Science para Analytics e IA
 #
-#   jupyter    JupyterLab com pandas e scikit-learn: onde voce trabalha
+#   liga-dados  entrega o momento (a foto da loja) num volume so de leitura
+#   jupyter     JupyterLab com pandas e scikit-learn: onde voce trabalha
 #
-# A imagem vem da FAMILIA 2027.1 da Jornada (ghcr.io/sudoers-ai/liga-jupyter),
-# a mesma de todos os cursos: nada e construido na sua maquina. Os dados ficam
-# em arquivos, na pasta dados/, gerados do MOMENTO canonico da Liga.
+# Imagens da familia 2027.1 (nada e construido na sua maquina): veja liga.versao.
 # A porta so fica visivel na sua maquina (127.0.0.1).
+# Disciplina leve: sem banco de dados; os dados sao arquivos.
 # ==========================================================================
 name: jornada_dados_ds_fundamentos
 
 services:
 
+  # Entrega o momento da Liga (pessoas, produtos, pedidos) num volume nomeado.
+  # Roda uma vez, copia e sai; o jupyter monta esse volume so para leitura.
+  liga-dados:
+    image: ghcr.io/sudoers-ai/liga-dados:${MOMENTO}
+    container_name: ds_fundamentos_dados
+    command: ["sh", "-c", "mkdir -p /saida/${MOMENTO}; cp -an /momento/. /saida/${MOMENTO}/ 2>/dev/null || cp -an /opt/liga/momentos/${MOMENTO}/. /saida/${MOMENTO}/ 2>/dev/null || true; echo 'momento ${MOMENTO} entregue'"]
+    environment:
+      MOMENTO: ${MOMENTO}
+    volumes:
+      - momento:/saida
+    networks: [ds_net]
+
   jupyter:
     image: ghcr.io/sudoers-ai/liga-jupyter:${FAMILIA}
     container_name: ds_fundamentos_jupyter
+    depends_on:
+      liga-dados:
+        condition: service_completed_successfully
     # roda com o SEU usuario: os arquivos que voce salvar continuam seus
     user: "${UID:-1000}:${GID:-1000}"
     environment:
       TZ: America/Sao_Paulo
       PYTHONPATH: /app
+      LIGA_MOMENTO: ${MOMENTO}
     ports:
       - "127.0.0.1:${PORTA_JUPYTER:-9141}:8888"
     volumes:
       - ./:/app
+      - momento:/momento:ro
     working_dir: /app
     command: ["jupyter", "lab", "--ip=0.0.0.0", "--port=8888", "--no-browser",
               "--IdentityProvider.token=", "--ServerApp.password=",
@@ -34,6 +51,10 @@ services:
       timeout: 5s
       retries: 60
     networks: [ds_net]
+
+volumes:
+  momento:
+    name: jornada_dados_ds_fundamentos_momento
 
 networks:
   ds_net:
