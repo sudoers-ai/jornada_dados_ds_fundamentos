@@ -57,7 +57,7 @@ subir: .liga.lock liga-aviso ## sobe o JupyterLab e gera os dados da Liga na pri
 	@bash scripts/esperar.sh
 	@bash scripts/preparar.sh
 	@echo ""
-	@echo "  Tudo no ar. Abra o JupyterLab: http://localhost:${PORTA_JUPYTER:-9141}"
+	@echo "  Tudo no ar. Abra o JupyterLab: http://localhost:$${PORTA_JUPYTER:-9141}"
 	@echo "  Primeira vez? Continue em trilha/01_do_pedido_a_pergunta/README.md"
 	@echo "  Voltando?     make status mostra onde voce parou"
 	@echo ""
@@ -149,4 +149,4 @@ testar-sem-solucao: subir ## (prova publica) etapas e chamados reprovam sem nada
 testar-com-solucao: subir ## (prova privada) aplica SOLUCOES= e confere que aprovam e as erradas reprovam
 	@test -n "$(SOLUCOES)" || (echo "uso: make testar-com-solucao SOLUCOES=<pasta>" && exit 1)
 	@rm -rf saida/solucoes; mkdir -p saida; cp -r "$(SOLUCOES)" saida/solucoes
-	@$(NO_JUPYTER) python tests/testar_cenarios.py --solucoes saida/solucoes; r=$?; rm -rf saida/solucoes; exit $r
+	@$(NO_JUPYTER) python tests/testar_cenarios.py --solucoes saida/solucoes; r=$$?; rm -rf saida/solucoes; exit $$r
