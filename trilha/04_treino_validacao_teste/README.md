@@ -12,11 +12,13 @@
 
 Para saber se o modelo acerta o **futuro**, você o testa em dados que ele não viu. Sortear linhas (divisão aleatória) deixa o mesmo cliente no treino e no teste: o modelo decora em vez de prever. Em produção só se conhece o **passado**, então a divisão honesta é **temporal** — treina com os meses antigos, testa nos recentes.
 
-> 📺 **Para assistir** (opcional). Vídeos do canal da Sudoers que explicam a base
-> desta etapa, no [Curso do Data Science até o Machine Learning](https://www.youtube.com/playlist?list=PLG3GQy8QFLFg):
->
-> - [Aula 02 - Modelagem Supervisionada - Classificação](https://www.youtube.com/watch?v=iOxAR-nNzsw&list=PLG3GQy8QFLFg) (6 min) — o tipo de problema da recompra  
-> - [Aula 13 - Validação Cruzada](https://www.youtube.com/watch?v=_0CxkzVyFBM&list=PLG3GQy8QFLFg) (6 min) — como se valida um modelo sem se enganar
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
+
+- [O que é Modelagem Supervisionada?](https://www.youtube.com/shorts/5gNOQGZpNLY) — corte rápido
+- [Aula 02 - Modelagem Supervisionada - Classificação](https://www.youtube.com/watch?v=iOxAR-nNzsw)
+- [Aula 13 - Validação Cruzada](https://www.youtube.com/watch?v=_0CxkzVyFBM)
+<!-- videos:fim -->
 
 ## ▶️ Passo a passo
 

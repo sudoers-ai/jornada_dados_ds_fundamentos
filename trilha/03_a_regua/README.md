@@ -12,12 +12,14 @@
 
 Antes de treinar qualquer modelo, meça a **régua**: quanto acerta quem não usa modelo nenhum e sempre chuta a classe mais comum? É o **baseline**. E meça-o **no período certo**: os pedidos dos últimos 30 dias ainda não têm como saber se houve recompra, e contá-los como "não" entorta a régua. O **critério de sucesso** se define **antes** da modelagem, e tem que ser maior que o baseline.
 
-> 📺 **Para assistir** (opcional). Vídeos do canal da Sudoers que explicam a base
-> desta etapa, no [Curso do Data Science até o Machine Learning](https://www.youtube.com/playlist?list=PLG3GQy8QFLFg):
->
-> - [Aula 04 - Avaliação de Modelos](https://www.youtube.com/watch?v=nLCIvI3KPtw&list=PLG3GQy8QFLFg) (11 min) — como saber se um modelo é bom  
-> - [Aula 03 - Matriz de Confusão](https://www.youtube.com/watch?v=3Ssae0I67YA&list=PLG3GQy8QFLFg) (8 min) — acertos e erros, lado a lado  
-> - [Aula 05 - Curva ROC](https://www.youtube.com/watch?v=Td-1KXaLD88&list=PLG3GQy8QFLFg) (7 min) — de onde vem o AUC que você vê na etapa 5
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
+
+- [Matriz de Confusão: o que a Precisão e o Recall NÃO te contam](https://www.youtube.com/shorts/BJUpDDMw948) — corte rápido
+- [Aula 04 - Avaliação de Modelos](https://www.youtube.com/watch?v=nLCIvI3KPtw)
+- [Aula 03 - Matrix de Confusão para Classificaçãoconfusao](https://www.youtube.com/watch?v=3Ssae0I67YA)
+- [Aula 05 - Curva ROC](https://www.youtube.com/watch?v=Td-1KXaLD88)
+<!-- videos:fim -->
 
 ## ▶️ Passo a passo
 

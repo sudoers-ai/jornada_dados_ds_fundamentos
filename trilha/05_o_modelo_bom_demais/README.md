@@ -12,11 +12,12 @@
 
 Um colega deixou um notebook de antifraude com **AUC de 0,99**. Foi para produção e não pegava nem metade das fraudes. O algoritmo estava certo; a **tabela** estava errada. Esta etapa é a investigação: achar as colunas que vazam o futuro, tirá-las, e ver o AUC honesto. Um resultado perfeito é quase sempre um erro de modelagem, não um talento do modelo.
 
-> 📺 **Para assistir** (opcional). Vídeos do canal da Sudoers que explicam a base
-> desta etapa, no [Curso do Data Science até o Machine Learning](https://www.youtube.com/playlist?list=PLG3GQy8QFLFg):
->
-> - [Aula 08 - O que é Overfitting?](https://www.youtube.com/watch?v=Pixx1TFsshg&list=PLG3GQy8QFLFg) (3 min) — uma causa comum de número bom demais  
-> - [Aula 07 - Viés e Variância](https://www.youtube.com/watch?v=Wc5XE9vNK2o&list=PLG3GQy8QFLFg) (5 min) — o equilíbrio por trás de um modelo que generaliza
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
+
+- [Aula 08 - O que é Overfitting?](https://www.youtube.com/watch?v=Pixx1TFsshg)
+- [Aula 07 - Viês e Variância](https://www.youtube.com/watch?v=Wc5XE9vNK2o)
+<!-- videos:fim -->
 
 ## ▶️ Passo a passo
 

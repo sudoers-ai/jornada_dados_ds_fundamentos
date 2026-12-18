@@ -12,12 +12,14 @@
 
 A diretoria pede "uma IA para vender mais". Isso é um desejo, não uma pergunta. O trabalho do cientista de dados começa aqui: transformar o desejo numa **pergunta respondível**, com uma **decisão**, um **indicador mensurável** e um **prazo**. Sem isso, não há como saber se o projeto deu certo.
 
-> 📺 **Para assistir** (opcional). Vídeos do canal da Sudoers que explicam a base
-> desta etapa, no [Curso do Data Science até o Machine Learning](https://www.youtube.com/playlist?list=PLG3GQy8QFLFg):
->
-> - [Aula 01 - O que é Data Science](https://www.youtube.com/watch?v=OXYIyYiO1Dw&list=PLG3GQy8QFLFg) (3 min) — o que a área faz, em três minutos  
-> - [Aula 03 - Diferenças entre BI e Data Science](https://www.youtube.com/watch?v=hjhMhx9cqEM&list=PLG3GQy8QFLFg) (3 min) — por que um painel não responde "quem vai comprar de novo"  
-> - [Aula 07 - Metodologia CRISP-DM](https://www.youtube.com/watch?v=lYmb30gK3DU&list=PLG3GQy8QFLFg) (29 min) — o entendimento do negócio é a primeira fase de todo projeto
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
+
+- [O que é Data Science, afinal?](https://www.youtube.com/shorts/bCnhEoy9ZgM) — corte rápido
+- [Aula 01 - O que é Data Science](https://www.youtube.com/watch?v=OXYIyYiO1Dw)
+- [Aula 03 - Diferenças entre BI e Data Science](https://www.youtube.com/watch?v=hjhMhx9cqEM)
+- [Aula 07 - Metodologia CRISP-DM](https://www.youtube.com/watch?v=lYmb30gK3DU)
+<!-- videos:fim -->
 
 ## ▶️ Passo a passo
 

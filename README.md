@@ -201,24 +201,71 @@ suas respostas ficam em `respostas/`.
 
 ---
 
-## 📺 Recursos complementares
+<!-- videos:inicio apoio -->
+## 🎬 Cortes de apoio
 
-Vídeos do canal da Sudoers, no [Curso do Data Science até o Machine
-Learning](https://www.youtube.com/playlist?list=PLG3GQy8QFLFg). São opcionais; cada
-roteiro indica os da sua etapa.
+Cortes rápidos sobre o que é Data Science, modelagem supervisionada e métricas de classificação.
 
-**Para começar**
-- [Aula 01 - O que é Data Science](https://www.youtube.com/watch?v=OXYIyYiO1Dw&list=PLG3GQy8QFLFg) (3 min)
-- [Aula 03 - Diferenças entre BI e Data Science](https://www.youtube.com/watch?v=hjhMhx9cqEM&list=PLG3GQy8QFLFg) (3 min)
-- [Aula 07 - Metodologia CRISP-DM](https://www.youtube.com/watch?v=lYmb30gK3DU&list=PLG3GQy8QFLFg) (29 min)
+**O que é Data Science e o papel na equipe**
 
-**A régua e a avaliação (etapa 3)**
-- [Aula 04 - Avaliação de Modelos](https://www.youtube.com/watch?v=nLCIvI3KPtw&list=PLG3GQy8QFLFg) (11 min)
-- [Aula 05 - Curva ROC](https://www.youtube.com/watch?v=Td-1KXaLD88&list=PLG3GQy8QFLFg) (7 min)
+- [O que é Data Science, afinal?](https://www.youtube.com/shorts/bCnhEoy9ZgM)
+- [Ciência de dados é apenas para estatísticos?](https://www.youtube.com/shorts/H_NRCXpXFMM)
+- [Não confunda Data Science com Data Engineering](https://www.youtube.com/shorts/Vi6kzSpgGiU)
+- [Machine Learning vs Inteligência Artificial: Qual é a diferença?](https://www.youtube.com/shorts/Vo7yEkeOvC8)
+- [Introdução ao Data Science, um pouco da jornada. #datascience #bigdata](https://www.youtube.com/shorts/dlQA-kJUR5c)
+- [O que REALMENTE fazem os Engenheiros de Dados](https://www.youtube.com/shorts/YoMq30qhiK8)
+- [Ciência de Dados Vale a Pena em 2026? Salários e Mercado Real](https://www.youtube.com/shorts/TSBcVqBQwX0)
+- [2 mitos sobre dados e IA que você precisa parar de acreditar](https://www.youtube.com/shorts/mIHZFXpcxhc)
 
-**Vieses e responsabilidade (etapa 6)**
-- [Aula 11 - Ética de um Data Science](https://www.youtube.com/watch?v=V9pl4i03O5w&list=PLG3GQy8QFLFg) (9 min)
-- [Aula 12 - Viés e Responsabilidade](https://www.youtube.com/watch?v=kmfpmDpcOuY&list=PLG3GQy8QFLFg) (13 min)
+**Modelagem supervisionada**
+
+- [Modelagem Supervisionada: o que você vai dominar](https://www.youtube.com/shorts/2gMdevq6ILc)
+- [Modelagem Supervisionada em 30 segundos](https://www.youtube.com/shorts/1LEuo8YfkqQ)
+- [O que é Modelagem Supervisionada?](https://www.youtube.com/shorts/5gNOQGZpNLY)
+- [Como identificar padrões nos dados (com exemplo)](https://www.youtube.com/shorts/lvsWUj6fK7Y)
+
+**Métricas de classificação**
+
+- [Falso Positivo x Falso Negativo: entenda a diferença](https://www.youtube.com/shorts/R64VmSkL-jg)
+- [Matriz de Confusão: o que a Precisão e o Recall NÃO te contam](https://www.youtube.com/shorts/BJUpDDMw948)
+- [Falso Positivo: quando o modelo acusa um inocente](https://www.youtube.com/shorts/tTtq4vYoOTU)
+- [Recall: a métrica que não deixa caso escapar](https://www.youtube.com/shorts/VbYEnyKhR5g)
+- [Sensibilidade: quantos doentes seu modelo encontra?](https://www.youtube.com/shorts/qAgx8YLSyNQ)
+- [Especificidade: os negativos que o modelo acerta](https://www.youtube.com/shorts/phW8kudmbnI)
+- [Precisão: das previsões positivas, quantas acertam?](https://www.youtube.com/shorts/0dFPqOGJH5M)
+- [A fórmula da Precisão: VP ÷ (VP + FP)](https://www.youtube.com/shorts/lNCa-eJJVy0)
+- [A fórmula do Recall: VP ÷ (VP + FN)](https://www.youtube.com/shorts/R8uMKFJXIh8)
+
+**Vieses e bom senso em modelos**
+
+- [Como os Vieses Afetam Modelos Previsivos](https://www.youtube.com/shorts/KQkx6nQ5IAk)
+- [A Importância do Contexto nos Negócios e Modelos Simples](https://www.youtube.com/shorts/SzYp7v8MonU)
+- [Ética na IA: Um Desafio Necessário](https://www.youtube.com/shorts/iVVYSlzRfgQ)
+<!-- videos:fim apoio -->
+
+<!-- videos:inicio aprofundar -->
+## Para aprofundar
+
+Aulas do [Curso do Data Science até o Machine Learning](https://www.youtube.com/playlist?list=PLG3GQy8QFLFg) que não ficaram em nenhuma etapa da trilha.
+
+**Fundamentos de Data Science**
+
+- [Aula 02 - Papel do Data Science](https://www.youtube.com/watch?v=f8xyo7QKkwE)
+- [Aula 04 - Diferença entre Data Science e Machine Learning](https://www.youtube.com/watch?v=P5ma0mzMVgU)
+- [Aula 05 - Um pouco de história](https://www.youtube.com/watch?v=rOvdepjSvvg)
+- [Aula 08 - Ciclo de Vida do Data Science](https://www.youtube.com/watch?v=blE14BGlMhk)
+- [Aula 09 - Papel da Equipe de Dados](https://www.youtube.com/watch?v=WaRAl1ix00U)
+- [Aula 10 - Fluxo de Trabalho do Data Science](https://www.youtube.com/watch?v=TaaVzt0zuqM)
+- [Aula 08 - Fluxo de Trabalho em Ciência de Dados](https://www.youtube.com/watch?v=lMcTlxLwEkA)
+- [Aula 13 - Estudo de Casos](https://www.youtube.com/watch?v=BsXxfegCdBA)
+
+**Dados e estatística**
+
+- [Aula 01 - Por que Estatística é essencial na Ciência de Dados](https://www.youtube.com/watch?v=RhfRHeSh-7Q)
+- [Aula 04 - Amostragem e população](https://www.youtube.com/watch?v=j1DBGjyPVZ4)
+- [Aula 05 - Medidas de dispersão](https://www.youtube.com/watch?v=OQwU-hSo3kw)
+- [Aula 07 - O que são Outliers?](https://www.youtube.com/watch?v=FJBTYt93YR4)
+<!-- videos:fim aprofundar -->
 
 Deixe seu like e comentário nos vídeos: isso ajuda e incentiva o nosso trabalho.
 

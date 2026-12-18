@@ -21,3 +21,9 @@
 2. Quem chuta sempre "não é fraude" já acerta a fração da classe mais comum. Compare com os 99% do modelo.
 3. Conte as fraudes que o modelo **realmente pegou**: `len(d[(d.verdade==1) & (d.previsao_modelo==1)])`.
 4. Grave em `chamados/p1.txt` e confira: `make conferir c=p1`
+
+<!-- videos:inicio -->
+## 🎬 Vídeos que ajudam neste chamado
+
+- [Recall: a métrica que não deixa caso escapar](https://www.youtube.com/shorts/VbYEnyKhR5g) — corte rápido
+<!-- videos:fim -->

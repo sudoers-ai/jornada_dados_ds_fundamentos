@@ -19,3 +19,9 @@
    `import pandas as pd; pd.read_csv("chamados/s1_clientes.csv").uf.nunique()`
 2. O Brasil tem 27 UFs. Se a base cobre só algumas, sobre o resto do país não dá para concluir nada.
 3. Decida o viés e grave em `chamados/s1.txt`. Confira: `make conferir c=s1`
+
+<!-- videos:inicio -->
+## 🎬 Vídeos que ajudam neste chamado
+
+- [Como os Vieses Afetam Modelos Previsivos](https://www.youtube.com/shorts/KQkx6nQ5IAk) — corte rápido
+<!-- videos:fim -->

@@ -18,3 +18,9 @@
 1. "Vender mais" é um desejo, não uma pergunta: não há uma coluna que o meça. Procure um **alvo** que exista nos dados.
 2. O alvo `comprou_de_novo_30d` diz se o cliente voltou a comprar — e carrega o prazo no próprio nome.
 3. Escolha a pergunta, o indicador e o prazo, grave em `chamados/p3.txt` e confira: `make conferir c=p3`
+
+<!-- videos:inicio -->
+## 🎬 Vídeos que ajudam neste chamado
+
+- [A Importância do Contexto nos Negócios e Modelos Simples](https://www.youtube.com/shorts/SzYp7v8MonU) — corte rápido
+<!-- videos:fim -->

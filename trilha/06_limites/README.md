@@ -12,11 +12,13 @@
 
 Todo projeto honesto termina dizendo o que **não** vale. Os dados da Liga só cobrem SP, MG e RJ (**viés de seleção**): conclusões sobre "o Brasil" não se sustentam. E a análise precisa ser **reprodutível**: semente fixa, data de referência fixa, nada de relógio. Por fim, a **IA** ajuda, mas o analista responde pelo resultado. Você monta o documento de limites.
 
-> 📺 **Para assistir** (opcional). Vídeos do canal da Sudoers que explicam a base
-> desta etapa, no [Curso do Data Science até o Machine Learning](https://www.youtube.com/playlist?list=PLG3GQy8QFLFg):
->
-> - [Aula 11 - Ética de um Data Science](https://www.youtube.com/watch?v=V9pl4i03O5w&list=PLG3GQy8QFLFg) (9 min) — a responsabilidade de quem decide com dados  
-> - [Aula 12 - Viés e Responsabilidade do Data Science](https://www.youtube.com/watch?v=kmfpmDpcOuY&list=PLG3GQy8QFLFg) (13 min) — vieses que se escondem nos dados
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
+
+- [Ética na IA: Um Desafio Necessário](https://www.youtube.com/shorts/iVVYSlzRfgQ) — corte rápido
+- [Aula 11 - Ética de um Data Science](https://www.youtube.com/watch?v=V9pl4i03O5w)
+- [Aula 12 - Viés e Responsabilidade do Data Science](https://www.youtube.com/watch?v=kmfpmDpcOuY)
+<!-- videos:fim -->
 
 ## ▶️ Passo a passo
 
