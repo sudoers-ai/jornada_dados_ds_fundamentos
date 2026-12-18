@@ -1,0 +1,1 @@
+**Dica 2: o que pensar.** `dias_desde_cadastro` é passado: dá para calcular na hora. `valor_vida_total` e `total_devolucoes` são somas da vida inteira — incluem o futuro. Usar o futuro é vazamento de dados (a lição da etapa 2).

@@ -1,0 +1,1 @@
+**Dica 2: o que pensar.** A janela de recompra é de 30 dias. Uma semana que começou há menos de 30 dias ainda não teve tempo de ter as recompras: elas vão acontecer depois do "hoje" dos dados. Por isso a taxa parece baixa — é a mesma armadilha da etapa 3.

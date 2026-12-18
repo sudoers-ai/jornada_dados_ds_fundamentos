@@ -1,0 +1,1 @@
+**Dica 1: onde olhar.** Compare a coluna `madura` com `taxa_recompra_pct`. A queda acontece só nas semanas `madura = nao`.

@@ -1,0 +1,1 @@
+**Dica 3: como fechar.** Só `dias_desde_cadastro` pode entrar. Grave `colunas_que_posso_usar: dias_desde_cadastro` e escreva em `motivo` que as outras somam compras/devoluções futuras.

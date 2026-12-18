@@ -1,0 +1,1 @@
+**Dica 1: onde olhar.** Abra `chamados/j1_campanha.csv` e olhe a coluna `respondeu`. Quantos são 1 e quantos são 0? A mais comum das duas é a "classe majoritária".

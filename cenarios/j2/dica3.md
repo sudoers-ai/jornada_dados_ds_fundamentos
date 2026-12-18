@@ -1,0 +1,1 @@
+**Dica 3: como fechar.** A causa é `dados_imaturos`. Conte quantas linhas têm `madura = nao`: esse é o número de `semanas_a_ignorar`. Não há nada para consertar no modelo.

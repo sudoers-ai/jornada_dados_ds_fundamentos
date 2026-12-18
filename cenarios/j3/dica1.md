@@ -1,0 +1,1 @@
+**Dica 1: onde olhar.** Para cada coluna, imagine o cliente acabando de comprar agora. O valor dessa coluna já existe nesse instante, ou só vai existir depois?

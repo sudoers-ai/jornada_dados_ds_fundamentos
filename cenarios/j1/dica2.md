@@ -1,0 +1,1 @@
+**Dica 2: o que pensar.** Quem "não usa modelo" chuta sempre a classe majoritária. A acurácia desse chute é simplesmente **a fração da classe majoritária**. Se 18% responderam, 82% não responderam.

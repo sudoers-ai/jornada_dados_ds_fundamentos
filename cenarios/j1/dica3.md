@@ -1,0 +1,1 @@
+**Dica 3: como fechar.** `pd.read_csv("chamados/j1_campanha.csv").respondeu.mean()` dá a fração que respondeu. A acurácia do chute é `100 * (1 - essa_fração)`, porque "não respondeu" é a maioria. Grave `classe_majoritaria: nao_respondeu` e o número em `acuracia_chute`.
