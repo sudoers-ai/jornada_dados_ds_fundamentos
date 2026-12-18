@@ -22,6 +22,12 @@
 * [ ] 🟢 j1 — `make conferir c=j1` ✅
 * [ ] 🟢 j2 — `make conferir c=j2` ✅
 * [ ] 🟢 j3 — `make conferir c=j3` ✅
+* [ ] 🟡 p1 — `make conferir c=p1` ✅
+* [ ] 🟡 p2 — `make conferir c=p2` ✅
+* [ ] 🟡 p3 — `make conferir c=p3` ✅
+* [ ] 🔴 s1 — `make conferir c=s1` ✅
+* [ ] 🔴 s2 — `make conferir c=s2` ✅
+* [ ] 🔴 s3 — `make conferir c=s3` ✅
 
 Cada etapa só fecha quando você gravou a sua resposta em `respostas/etapaN.txt`: subir o
 ambiente não basta.

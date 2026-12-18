@@ -1,0 +1,1 @@
+**Dica 3: como fechar.** `d.groupby("id_cliente").particao_aleatoria.nunique()` diz quantas partições cada cliente tem; `(... > 1).sum()` conta os que estão nos dois lados. A divisão certa é `temporal`, que separa pelo tempo.

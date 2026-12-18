@@ -1,0 +1,1 @@
+**Dica 2: o que pensar.** Com fraude rara, "acertar 99%" é fácil: basta dizer "não é fraude" para todo mundo. A acurácia desse chute é a fração da classe mais comum, e já chega perto de 99%. Se o modelo não bate isso, ele não acrescenta nada.

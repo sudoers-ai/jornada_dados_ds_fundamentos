@@ -1,0 +1,1 @@
+**Dica 3: como fechar.** A acurácia do chute é `100 * (1 - d.verdade.mean())`. As fraudes pegas são `len(d[(d.verdade==1) & (d.previsao_modelo==1)])`. Se o modelo pega quase nenhuma, não dá para lançar: grave `pode_lancar: nao`.

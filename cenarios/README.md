@@ -45,10 +45,21 @@ make cenario c=0       # desfaz os abertos (a folha continua lá)
 | `j2` | A recompra caiu nas últimas semanas, está ruim? | período maduro / rótulo imaturo (etapa 3) |
 | `j3` | Posso usar estas colunas novas no modelo? | achar o vazamento (etapa 2) |
 
-### 🟡 Pleno e 🔴 Sênior
+### 🟡 Pleno (entrega 2)
 
-Ainda não chegaram: entram na **entrega 2** (`p1`–`p3` e `s1`–`s3`), no mesmo formato.
-Quando entrarem, acrescente as linhas aqui e as soluções na pasta privada.
+| | Chamado | Pede |
+|---|---|---|
+| `p1` | O modelo acerta 99%, podemos lançar? | a régua num evento raro (etapa 3) |
+| `p2` | No teste é ótimo, na vida real decepciona | a divisão por tempo (etapa 4) |
+| `p3` | "Uma IA para vender mais": o que prometer? | a pergunta respondível (etapa 1) |
+
+### 🔴 Sênior (entrega 2)
+
+| | Chamado | Pede |
+|---|---|---|
+| `s1` | Ele funciona para todos os clientes? | o viés de seleção (etapa 6) |
+| `s2` | Treinamos igual e deu diferente | a reprodutibilidade (etapa 6) |
+| `s3` | A retenção está em 95%, podemos comemorar? | o viés de sobrevivência (etapa 6) |
 
 ## As soluções
 

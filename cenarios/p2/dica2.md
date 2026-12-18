@@ -1,0 +1,1 @@
+**Dica 2: o que pensar.** Quando o mesmo cliente está no treino e no teste, o modelo já "conhece" esse cliente: no teste ele acerta fácil, mas em produção o cliente é novo. Por isso o teste fica otimista.

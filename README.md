@@ -161,8 +161,8 @@ make progresso       # o seu placar
 ## 🚨 Chamados do dia a dia
 
 Depois da trilha, vem o trabalho de verdade: alguém da Liga abre um chamado, e o problema
-aparece no seu ambiente. Nesta entrega são 3 chamados 🟢 Júnior (`j1` a `j3`); os 🟡 Pleno
-e 🔴 Sênior chegam depois.
+aparece no seu ambiente. São 9 chamados: 3 🟢 Júnior (`j1` a `j3`), 3 🟡 Pleno (`p1` a
+`p3`) e 3 🔴 Sênior (`s1` a `s3`), do mais simples ao mais difícil.
 
 | Comando | O que faz |
 |---|---|
