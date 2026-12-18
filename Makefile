@@ -30,7 +30,7 @@ LIGA_VOLUME_BANCO  := momento
 LIGA_CMD_MOMENTO   := $(DC) exec -T jupyter sh -c 'ls -1 /momento 2>/dev/null | head -1'
 include liga.mk
 
-.PHONY: ajuda verificar subir carregar status derruba limpar logs consertar diagnostico \
+.PHONY: guarda-apagar ajuda verificar subir carregar status derruba limpar logs consertar diagnostico \
         jupyter conferir progresso gabarito refazer cenario dica cenarios \
         testar-trilha testar-cenarios conferir-docs testar-docs \
         testar-sem-solucao testar-com-solucao
@@ -142,12 +142,21 @@ testar-docs: ## (manutencao) confere docs + sentinela da familia de imagens
 	@python3 checar_familia.py .
 	@$(MAKE) --no-print-directory conferir-videos
 
-testar-sem-solucao: subir ## (prova publica) etapas e chamados reprovam sem nada feito + docs
+# Guarda: a prova publica apaga e refaz o seu trabalho (respostas/ e chamados/) para testar do zero.
+# So roda no CI (CI=true) ou com SIM=1; sem isso explica e sai sem apagar nada.
+guarda-apagar:
+	@if [ "$${CI:-}" = "true" ] || [ "$(SIM)" = "1" ]; then exit 0; fi; \
+	  echo "Esta prova apaga e refaz respostas/ e chamados/."; \
+	  echo "Nada foi apagado. Rode só numa cópia de teste, com SIM=1 (make testar-sem-solucao SIM=1)."; \
+	  exit 1
+
+testar-sem-solucao: guarda-apagar subir ## (prova publica) etapas e chamados reprovam sem nada feito + docs
 	@$(NO_JUPYTER) python tests/testar_trilha.py
 	@$(NO_JUPYTER) python tests/testar_cenarios.py
 	@$(MAKE) --no-print-directory testar-docs
 
 testar-com-solucao: subir ## (prova privada) aplica SOLUCOES= e confere que aprovam e as erradas reprovam
 	@test -n "$(SOLUCOES)" || (echo "uso: make testar-com-solucao SOLUCOES=<pasta>" && exit 1)
+	@test -d "$(SOLUCOES)" || { echo "A pasta de soluções não existe: $(SOLUCOES)"; exit 1; }
 	@rm -rf saida/solucoes; mkdir -p saida; cp -r "$(SOLUCOES)" saida/solucoes
 	@$(NO_JUPYTER) python tests/testar_cenarios.py --solucoes saida/solucoes; r=$$?; rm -rf saida/solucoes; exit $$r
