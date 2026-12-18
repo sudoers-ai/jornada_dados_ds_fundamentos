@@ -1,6 +1,6 @@
 # O modelo acerta 99%, podemos lançar?
 
-**De:** Carlos, da Diretoria
+**De:** Teresa, diretora de Operações
 
 > O time treinou um detector de fraude e ele **acerta 99%** dos pedidos! Anotei o
 > resultado em `chamados/p1_resultado.csv`: para cada pedido, o que era de verdade

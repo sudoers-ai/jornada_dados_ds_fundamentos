@@ -1,6 +1,6 @@
 # A recompra caiu nas últimas semanas, está ruim?
 
-**De:** Rafael, da Diretoria
+**De:** Teresa, diretora de Operações
 
 > A taxa de recompra em 30 dias vinha em 40% e, nas últimas semanas, despencou
 > para 16%. Puxei os números por semana em `chamados/j2_semanas.csv`. O modelo

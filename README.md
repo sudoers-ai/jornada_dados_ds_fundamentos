@@ -6,8 +6,9 @@
 > treinar qualquer modelo, aprender a **fazer a pergunta certa** e a **não se enganar** com
 > os dados.
 >
-> Este repositório é **autocontido**: não depende de nenhum outro, e não usa banco de
-> dados. Você só precisa de Docker e `make`.
+> Você trabalha numa **imagem pronta da Jornada** (a mesma de todos os cursos, numa versão
+> fixa): não instala nada na máquina e não usa banco de dados. Só precisa de Docker e
+> `make`.
 
 A diretoria chega com um pedido: **"quero uma IA para vender mais"**. Esta disciplina é
 sobre o trabalho que vem **antes** do modelo — transformar o desejo numa pergunta
@@ -61,7 +62,7 @@ com os próprios olhos, por que um modelo com "AUC de 0,99" pode ser um desastre
 
 * [ ] **Docker** e **Docker Compose v2**
 * [ ] **`make`** — todos os comandos da trilha começam com ele
-* [ ] ~2 GB de RAM livres e ~1 GB de disco
+* [ ] ~2 GB de RAM livres e ~3 GB de disco (a imagem da Jornada)
 * [ ] Um navegador (o JupyterLab abre nele)
 
 > **Você não precisa instalar Python, Jupyter nem pandas.** Tudo roda dentro de um
@@ -104,9 +105,12 @@ make verificar
 make subir
 ```
 
-Na primeira vez ele monta a imagem (alguns minutos) e **gera os dados da Liga**. No fim,
-abra o JupyterLab em **http://localhost:9141** (ele abre direto na pasta `notebooks`, sem
-pedir senha).
+Na primeira vez ele **baixa a imagem da Jornada** (alguns minutos) e **gera os dados da
+Liga** a partir do momento `v1-padrao-2026-09`. No fim, abra o JupyterLab em
+**http://localhost:9141** (ele abre direto na pasta `notebooks`, sem pedir senha).
+
+> Quer separar o download da subida? `make instalar` baixa a imagem antes; `make subir`
+> sobe o ambiente e gera os dados.
 
 ### 4. Veja onde você está
 
@@ -191,8 +195,9 @@ Para quem mantém o repositório: [como os chamados são feitos](./cenarios/READ
 |---|---|---|
 | **JupyterLab** | http://localhost:9141 | onde você lê e trabalha |
 
-Os dados ficam em arquivos, na pasta `dados/` (gerados no `make subir`, iguais em
-qualquer máquina). As suas respostas ficam em `respostas/`.
+Os dados ficam em arquivos, na pasta `dados/`: 500 clientes e 5.000 pedidos do momento
+`v1-padrao-2026-09` da Liga, gerados no `make subir` e iguais em qualquer máquina. As
+suas respostas ficam em `respostas/`.
 
 ---
 

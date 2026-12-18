@@ -1,6 +1,6 @@
 # Ele funciona para todos os clientes?
 
-**De:** Paulo, da Diretoria
+**De:** Teresa, diretora de Operações
 
 > O modelo foi aprovado! Antes de anunciar para a imprensa que ele **funciona para
 > todos os clientes do Brasil**, puxei a base usada no treino em

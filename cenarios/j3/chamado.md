@@ -1,6 +1,6 @@
 # Posso usar estas colunas novas no modelo?
 
-**De:** Bia, do time de Dados
+**De:** Bianca, de Dados & BI
 
 > O Marketing mandou três colunas novas sobre o cliente, em `chamados/j3_base.csv`:
 > `dias_desde_cadastro`, `valor_vida_total` e `total_devolucoes`. Quero usá-las para

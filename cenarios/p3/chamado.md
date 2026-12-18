@@ -1,6 +1,6 @@
 # "Uma IA para vender mais": o que dá para prometer?
 
-**De:** Fernanda, do Produto
+**De:** Bruno, de Produto
 
 > A diretoria pediu **"uma IA para vender mais"**. Montei uma amostra do que temos
 > em `chamados/p3_amostra.csv`. Antes de prometer qualquer coisa: **qual é a
