@@ -19,9 +19,21 @@ $(shell [ -f .env ] || cp .env.example .env 2>/dev/null)
 -include .env
 export PORTA_JUPYTER
 
-.PHONY: ajuda verificar subir carregar status derruba limpar logs consertar diagnostico \
+# ---- familia de imagens e momento dos dados (peca comum: liga.mk) ----
+# Esta disciplina nao tem banco: o momento (a foto da loja) e entregue como
+# ARQUIVOS pelo servico liga-dados num volume so de leitura. Por isso o
+# "banco" da peca comum aponta para esse servico e esse volume.
+LIGA_SERVICO_DADOS := liga-dados
+LIGA_SERVICO_BANCO := liga-dados
+LIGA_VOLUME_BANCO  := momento
+# o momento instalado = a pasta que o volume carrega (ex. v1-padrao-2026-09)
+LIGA_CMD_MOMENTO   := $(DC) exec -T jupyter sh -c 'ls -1 /momento 2>/dev/null | head -1'
+include liga.mk
+
+.PHONY: guarda-apagar ajuda verificar subir carregar status derruba limpar logs consertar diagnostico \
         jupyter conferir progresso gabarito refazer cenario dica cenarios \
-        testar-trilha testar-cenarios conferir-docs
+        testar-trilha testar-cenarios conferir-docs testar-docs \
+        testar-sem-solucao testar-com-solucao
 
 ajuda:  ## mostra esta ajuda
 	@echo ""
@@ -39,8 +51,8 @@ ajuda:  ## mostra esta ajuda
 verificar:   ## confere Docker, porta e memoria ANTES de subir
 	@bash scripts/verificar.sh
 
-subir:       ## sobe o JupyterLab e gera os dados da Liga na primeira vez
-	$(DC) up -d --build
+subir: .liga.lock liga-aviso ## sobe o JupyterLab e gera os dados da Liga na primeira vez
+	$(DC) up -d
 	@echo "aguardando o container ficar pronto..."
 	@bash scripts/esperar.sh
 	@bash scripts/preparar.sh
@@ -124,3 +136,27 @@ testar-cenarios: ## (manutencao) abre, reprova e desfaz cada chamado; s=PASTA te
 
 conferir-docs: ## (manutencao) confere links, alvos make e notebooks
 	@python3 tests/conferir_docs.py
+
+testar-docs: ## (manutencao) confere docs + sentinela da familia de imagens
+	@python3 tests/conferir_docs.py
+	@python3 checar_familia.py .
+	@$(MAKE) --no-print-directory conferir-videos
+
+# Guarda: a prova publica apaga e refaz o seu trabalho (respostas/ e chamados/) para testar do zero.
+# So roda no CI (CI=true) ou com SIM=1; sem isso explica e sai sem apagar nada.
+guarda-apagar:
+	@if [ "$${CI:-}" = "true" ] || [ "$(SIM)" = "1" ]; then exit 0; fi; \
+	  echo "Esta prova apaga e refaz respostas/ e chamados/."; \
+	  echo "Nada foi apagado. Rode só numa cópia de teste, com SIM=1 (make testar-sem-solucao SIM=1)."; \
+	  exit 1
+
+testar-sem-solucao: guarda-apagar subir ## (prova publica) etapas e chamados reprovam sem nada feito + docs
+	@$(NO_JUPYTER) python tests/testar_trilha.py
+	@$(NO_JUPYTER) python tests/testar_cenarios.py
+	@$(MAKE) --no-print-directory testar-docs
+
+testar-com-solucao: subir ## (prova privada) aplica SOLUCOES= e confere que aprovam e as erradas reprovam
+	@test -n "$(SOLUCOES)" || (echo "uso: make testar-com-solucao SOLUCOES=<pasta>" && exit 1)
+	@test -d "$(SOLUCOES)" || { echo "A pasta de soluções não existe: $(SOLUCOES)"; exit 1; }
+	@rm -rf saida/solucoes; mkdir -p saida; cp -r "$(SOLUCOES)" saida/solucoes
+	@$(NO_JUPYTER) python tests/testar_cenarios.py --solucoes saida/solucoes; r=$$?; rm -rf saida/solucoes; exit $$r

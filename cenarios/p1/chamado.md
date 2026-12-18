@@ -1,6 +1,6 @@
 # O modelo acerta 99%, podemos lançar?
 
-**De:** Carlos, da Diretoria
+**De:** Teresa, diretora de Operações
 
 > O time treinou um detector de fraude e ele **acerta 99%** dos pedidos! Anotei o
 > resultado em `chamados/p1_resultado.csv`: para cada pedido, o que era de verdade
@@ -21,3 +21,11 @@
 2. Quem chuta sempre "não é fraude" já acerta a fração da classe mais comum. Compare com os 99% do modelo.
 3. Conte as fraudes que o modelo **realmente pegou**: `len(d[(d.verdade==1) & (d.previsao_modelo==1)])`.
 4. Grave em `chamados/p1.txt` e confira: `make conferir c=p1`
+
+<!-- videos:inicio -->
+## 💡 Dica de apoio (grátis)
+
+Esta dica é grátis: o material explica o conceito por trás do chamado, não a resposta.
+
+- [Recall: a métrica que não deixa caso escapar](https://www.youtube.com/shorts/VbYEnyKhR5g) — corte rápido
+<!-- videos:fim -->

@@ -12,11 +12,13 @@
 
 Para prever se um cliente volta a comprar, você só pode usar o que já se sabe **na hora da compra**. Usar uma coluna que só existe **depois** (a devolução, a avaliação, o próprio alvo) é **vazamento de dados**: o modelo parece ótimo no teste e falha na vida real. Nesta etapa você separa o que é conhecido do que vem do futuro.
 
-> 📺 **Para assistir** (opcional). Vídeos do canal da Sudoers que explicam a base
-> desta etapa, no [Curso do Data Science até o Machine Learning](https://www.youtube.com/playlist?list=PLG3GQy8QFLFg):
->
-> - [Aula 02 - Tipos de Dados](https://www.youtube.com/watch?v=vr0Ku2Bzgqg&list=PLG3GQy8QFLFg) (2 min) — as escalas de medida de uma variável  
-> - [Aula 03 - A importância de saber usar os tipos de dados](https://www.youtube.com/watch?v=TOvULYGOGes&list=PLG3GQy8QFLFg) (9 min) — por que o tipo de cada coluna muda a análise
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
+
+- [Desvendando os Tipos de Dados  Guia Completo para Iniciantes](https://www.youtube.com/shorts/fAVSGd-krfk) — corte rápido
+- [Aula 02 - Tipos de Dados](https://www.youtube.com/watch?v=vr0Ku2Bzgqg)
+- [Aula 03 - A importância de saber usar os tipos de dados](https://www.youtube.com/watch?v=TOvULYGOGes)
+<!-- videos:fim -->
 
 ## ▶️ Passo a passo
 

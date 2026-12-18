@@ -1,6 +1,6 @@
 # Treinamos igual e deu diferente
 
-**De:** Rodrigo, de Dados
+**De:** Bianca, de Dados & BI
 
 > Rodei o treino duas vezes, com o mesmo código e os mesmos dados, e os resultados
 > saíram **diferentes**. Guardei as duas execuções em `chamados/s2_execucoes.csv`.

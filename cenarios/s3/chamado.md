@@ -1,6 +1,6 @@
 # A retenção está em 95%, podemos comemorar?
 
-**De:** Juliana, do Marketing
+**De:** Marina, do Marketing
 
 > O relatório diz que **95% dos nossos clientes continuam ativos** — retenção de
 > sonho! Mas quando fui conferir a base em `chamados/s3_clientes.csv`, achei

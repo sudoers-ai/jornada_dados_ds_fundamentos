@@ -1,6 +1,6 @@
 # No teste o modelo é ótimo, na vida real decepciona
 
-**De:** Lúcia, de Dados
+**De:** Bianca, de Dados & BI
 
 > Nosso modelo deu um resultado lindo no teste, mas em produção ele erra muito
 > mais. Puxei os pedidos em `chamados/p2_pedidos.csv` com duas formas de separar

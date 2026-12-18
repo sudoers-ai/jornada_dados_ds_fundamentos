@@ -23,3 +23,11 @@
 3. Grave as duas respostas em `chamados/j1.txt` e confira: `make conferir c=j1`
 
 Não precisa treinar nada: a régua é só uma conta.
+
+<!-- videos:inicio -->
+## 💡 Dica de apoio (grátis)
+
+Esta dica é grátis: o material explica o conceito por trás do chamado, não a resposta.
+
+- [Matriz de Confusão: o que a Precisão e o Recall NÃO te contam](https://www.youtube.com/shorts/BJUpDDMw948) — corte rápido
+<!-- videos:fim -->

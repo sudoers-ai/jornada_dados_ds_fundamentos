@@ -1,6 +1,6 @@
 # Ele funciona para todos os clientes?
 
-**De:** Paulo, da Diretoria
+**De:** Teresa, diretora de Operações
 
 > O modelo foi aprovado! Antes de anunciar para a imprensa que ele **funciona para
 > todos os clientes do Brasil**, puxei a base usada no treino em
@@ -19,3 +19,11 @@
    `import pandas as pd; pd.read_csv("chamados/s1_clientes.csv").uf.nunique()`
 2. O Brasil tem 27 UFs. Se a base cobre só algumas, sobre o resto do país não dá para concluir nada.
 3. Decida o viés e grave em `chamados/s1.txt`. Confira: `make conferir c=s1`
+
+<!-- videos:inicio -->
+## 💡 Dica de apoio (grátis)
+
+Esta dica é grátis: o material explica o conceito por trás do chamado, não a resposta.
+
+- [Como os Vieses Afetam Modelos Previsivos](https://www.youtube.com/shorts/KQkx6nQ5IAk) — corte rápido
+<!-- videos:fim -->
