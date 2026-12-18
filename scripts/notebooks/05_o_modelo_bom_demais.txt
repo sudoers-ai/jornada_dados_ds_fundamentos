@@ -1,0 +1,58 @@
+=== md
+# Etapa 5 — O modelo bom demais
+
+> **Trilha:** 1 · 2 · 3 · 4 · **5** · 6 — roteiro em `trilha/05_o_modelo_bom_demais/README.md`.
+
+Este é o notebook que um colega deixou. O antifraude dele anunciava **AUC de 0,99** — quase
+perfeito. A diretoria pôs em produção. Um mês depois, não pegava nem metade das fraudes.
+
+O algoritmo estava certo. A **tabela** estava errada. Sua missão: rodar o notebook, ver o
+número bonito e **descobrir onde ele mente**.
+=== code
+import pandas as pd
+from liga import dados, calc
+
+df = dados.antifraude()
+print(len(df), "linhas,", int(df.is_fraude.sum()), "fraudes")
+df.head()
+=== md
+## Parte A — O notebook como ele era
+
+O colega jogou todas as colunas que tinha no modelo, inclusive `taxa_fraude_cliente` e
+`status`, e sorteou treino e teste.
+=== code
+print("AUC que o colega anunciava (com TODAS as colunas): %.2f" % calc.auc_vazado())
+=== md
+Um AUC desses faz qualquer um sorrir. Agora veja o que acontece quando o modelo só pode
+usar o que existia **na hora da compra**.
+
+## Parte B — O que acontece em produção
+=== code
+print("AUC honesto (sem as colunas que vazam o futuro): %.2f" % calc.auc_honesto())
+=== md
+Despencou. As duas colunas abaixo delatam a resposta.
+
+## Parte C — A investigação
+=== code
+print("taxa_fraude_cliente media quando É fraude    : %.3f" % df[df.is_fraude == 1].taxa_fraude_cliente.mean())
+print("taxa_fraude_cliente media quando NÃO é fraude: %.3f" % df[df.is_fraude == 0].taxa_fraude_cliente.mean())
+print()
+print("status x is_fraude:")
+print(pd.crosstab(df.status, df.is_fraude))
+=== md
+- **taxa_fraude_cliente** foi calculada com o próprio rótulo do cliente (inclusive este
+  pedido): carrega a resposta dentro de si. Isso é **vazamento de alvo**.
+- **status** só fica `cancelado` **depois** que a fraude é descoberta. Na hora da compra,
+  todo pedido ainda está em aberto.
+
+Nenhum modelo melhor conserta isso: a saída é **tirar as colunas que vêm do futuro**.
+
+## 🖊️ Sua vez
+
+Abra **`respostas/etapa5.txt`** e preencha:
+
+- **colunas_que_vazam**: a lista das colunas que vazam o futuro
+- **auc_honesto**: o AUC honesto (Parte B)
+- **explicacao**: por que o AUC era alto demais (uma frase sua)
+
+Depois: `make conferir e=5`

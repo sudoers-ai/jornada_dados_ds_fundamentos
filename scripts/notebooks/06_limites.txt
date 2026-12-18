@@ -1,0 +1,37 @@
+=== md
+# Etapa 6 — Limites
+
+> **Trilha:** 1 · 2 · 3 · 4 · 5 · **6** — roteiro em `trilha/06_limites/README.md`.
+
+Todo projeto honesto termina dizendo o que **não** vale. Três limites fecham a disciplina:
+**viés**, **reprodutibilidade** e **uso de IA**.
+=== code
+from liga import dados
+
+ped = dados.pedidos()
+print("UFs de entrega nos dados:", sorted(ped.uf_entrega.unique()))
+print("A Liga so vende em SP, MG e RJ: o resto do Brasil nem aparece nos dados.")
+print("Qualquer conclusao sobre 'o Brasil' sofre VIES DE SELECAO.")
+=== md
+**Reprodutibilidade.** Os dados saem de um gerador com **semente fixa (42)** e **data de
+referência fixa (2026-09-01)**. Não há relógio (`today()`) nem download em tempo de
+execução. Por isso, gerar duas vezes dá exatamente os mesmos arquivos — e a conferência é
+a mesma para todo mundo.
+=== code
+print("Semente do gerador : 42 (fixa)")
+print("Data de referencia : 2026-09-01 (fixa)")
+print("Gerar duas vezes da os mesmos arquivos byte a byte.")
+=== md
+**Uso de IA.** A IA ajuda a escrever análises, mas o analista responde pelo resultado:
+confira sempre se os números batem com os dados e se nenhuma coluna usada vem do futuro.
+
+## 🖊️ Sua vez
+
+Abra **`respostas/etapa6.txt`** e preencha:
+
+- **vies_presente**: o viés que estes dados têm (`selecao`)
+- **semente_fixa**: os dados usam semente fixa? (`sim`)
+- **reproduz_igual**: gerar duas vezes dá o mesmo resultado? (`sim`)
+- **verificar_na_ia**: o que conferir numa análise que a IA gerou (uma frase sua)
+
+Depois: `make conferir e=6`

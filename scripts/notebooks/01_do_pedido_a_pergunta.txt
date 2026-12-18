@@ -1,0 +1,52 @@
+=== md
+# Etapa 1 — Do pedido à pergunta
+
+> **Trilha:** **1** · 2 · 3 · 4 · 5 · 6 — roteiro completo em `trilha/01_do_pedido_a_pergunta/README.md`.
+
+A diretoria chegou com um pedido: **"quero uma IA para vender mais"**.
+
+Antes de qualquer modelo, uma pergunta: *qual pergunta dá para responder com os dados
+que temos?* É isso que você decide nesta etapa. Rode as células, leia, e no fim preencha
+a sua ficha em `respostas/etapa1.txt`.
+=== code
+import pandas as pd
+from liga import dados
+
+ped = dados.pedidos()
+cli = dados.clientes()
+print("pedidos :", len(ped))
+print("clientes:", len(cli))
+ped.head()
+=== md
+Cada linha é um pedido da Liga (o e-commerce que entrega em SP, MG e RJ). Temos valor,
+canal, forma de pagamento, a UF da entrega e o segmento do cliente.
+=== code
+from liga import calc
+print("Taxa de recompra em 30 dias (todos os pedidos): %.1f%%" % calc.taxa_recompra_tudo_pct())
+=== md
+"Vender mais" não é uma pergunta: é um desejo. Para virar pergunta, precisa de uma
+**decisão**, um **indicador mensurável** e um **prazo**.
+=== code
+print("Colunas que temos:", list(ped.columns))
+print()
+print("Nao existe nenhuma coluna de 'satisfacao': essa pergunta os dados nao respondem.")
+print("A pergunta que ELES respondem:")
+print("  de cada cliente que acabou de comprar, ele vai COMPRAR DE NOVO em 30 dias?")
+print("  -> decisao: a quem oferecer um cupom de recompra")
+print("  -> indicador: a taxa de recompra em 30 dias (um numero, da para medir)")
+print("  -> prazo: 30 dias")
+=== md
+## 🖊️ Sua vez
+
+Abra **`respostas/etapa1.txt`** (no JupyterLab, na pasta `respostas`) e troque cada
+"Sua vez" pela sua resposta:
+
+- **pergunta**: qual das três dá para responder com os dados? (`recompra_30d`)
+- **indicador**: o indicador mensurável (`taxa_recompra_30d`)
+- **prazo_dias**: a janela da previsão, em dias
+- **decisao**: a decisão que a previsão apoia (uma frase sua)
+- **publico**: quem usa a decisão (uma frase sua)
+
+Salve o arquivo e confira no terminal:
+
+`make conferir e=1`

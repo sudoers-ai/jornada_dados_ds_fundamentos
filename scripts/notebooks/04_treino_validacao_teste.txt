@@ -1,0 +1,40 @@
+=== md
+# Etapa 4 — Treino, validação e teste
+
+> **Trilha:** 1 · 2 · 3 · **4** · 5 · 6 — roteiro em `trilha/04_treino_validacao_teste/README.md`.
+
+Para saber se o modelo acerta o **futuro**, você o testa em dados que ele não viu. O erro
+clássico é **sortear linhas** (divisão aleatória): o mesmo cliente cai no treino e no
+teste, e o modelo "decora" em vez de prever. Em produção só se conhece o **passado**:
+a divisão honesta é **temporal**.
+=== code
+from liga import dados
+from sklearn.model_selection import train_test_split
+
+ped = dados.pedidos()
+treino, teste = train_test_split(ped, test_size=0.25, random_state=42)
+comuns = set(treino.id_cliente) & set(teste.id_cliente)
+print("Divisao ALEATORIA (sorteio de linhas):")
+print("  clientes que aparecem no treino E no teste: %d" % len(comuns))
+=== code
+corte = ped.data_pedido.quantile(0.75)
+tr = ped[ped.data_pedido <= corte]
+te = ped[ped.data_pedido > corte]
+print("Divisao TEMPORAL (corte em %s):" % corte.date())
+print("  maior data do treino:", tr.data_pedido.max().date())
+print("  menor data do teste :", te.data_pedido.min().date())
+vaza = te.data_pedido.min() <= tr.data_pedido.max()
+print("  alguma data do teste vaza para o treino?", "sim" if vaza else "nao")
+=== md
+Na divisão temporal, o treino termina antes de o teste começar: nenhuma data do futuro
+entra no treino, e nenhum cliente é decorado.
+
+## 🖊️ Sua vez
+
+Abra **`respostas/etapa4.txt`** e preencha:
+
+- **divisao**: como dividir treino e teste (`temporal`)
+- **clientes_vazados_aleatoria**: o número da divisão aleatória, acima
+- **vaza_no_teste_temporal**: na divisão temporal, entra data do futuro no treino? (`nao`)
+
+Depois: `make conferir e=4`

@@ -1,0 +1,39 @@
+=== md
+# Etapa 2 — Os dados e as variáveis
+
+> **Trilha:** 1 · **2** · 3 · 4 · 5 · 6 — roteiro em `trilha/02_dados_e_variaveis/README.md`.
+
+Agora que a pergunta é "este cliente compra de novo em 30 dias?", a armadilha mais comum
+aparece: usar, para prever, uma coluna que **só existe depois** da compra. Isso é
+vazamento de dados (*data leakage*). Vamos separar o que se sabe **na hora** do que só
+chega **depois**.
+=== code
+from liga import dados, calc
+
+ped = dados.pedidos()
+print("No MOMENTO da compra, ja se sabe:")
+for c in ["valor", "qtd_itens", "canal", "forma_pagamento", "uf_entrega", "segmento"]:
+    print("  -", c)
+print()
+print("So se sabe DEPOIS (vem do futuro):")
+for c in calc.DO_FUTURO:
+    print("  -", c)
+=== md
+Por que essas três vêm do futuro?
+
+- **comprou_de_novo_30d** é o próprio alvo: só se sabe 30 dias depois.
+- **devolvido** acontece dias após a entrega.
+- **avaliacao** o cliente só dá depois de receber.
+=== code
+print("avaliacao vazia em %d de %d pedidos (so existe depois da entrega)"
+      % (int(ped.avaliacao.isna().sum()), len(ped)))
+print("devolvido = 1 em %d pedidos (so se sabe depois)" % int((ped.devolvido == 1).sum()))
+=== md
+## 🖊️ Sua vez
+
+Abra **`respostas/etapa2.txt`** e preencha:
+
+- **do_futuro**: a lista (separada por vírgula) das colunas que vêm do futuro
+- **alvo**: qual coluna é o alvo, o que a previsão tenta acertar
+
+Depois: `make conferir e=2`

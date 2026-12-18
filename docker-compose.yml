@@ -1,0 +1,37 @@
+# ==========================================================================
+# Liga Sudoers - Fundamentos de Data Science para Analytics e IA
+#
+#   jupyter    JupyterLab com pandas e scikit-learn: onde voce trabalha
+#
+# Repositorio AUTOCONTIDO: nao depende de nenhum outro repo no ar, e nao usa
+# banco de dados. Os dados ficam em arquivos, na pasta dados/.
+# A porta so fica visivel na sua maquina (127.0.0.1).
+# ==========================================================================
+name: jornada_dados_ds_fundamentos
+
+services:
+
+  jupyter:
+    build: ./ferramentas
+    image: jornada_dados_ds_fundamentos/jupyter
+    container_name: ds_fundamentos_jupyter
+    # roda com o SEU usuario: os arquivos que voce salvar continuam seus
+    user: "${UID:-1000}:${GID:-1000}"
+    environment:
+      TZ: America/Sao_Paulo
+      PYTHONPATH: /app
+    ports:
+      - "127.0.0.1:${PORTA_JUPYTER:-9141}:8888"
+    volumes:
+      - ./:/app
+    working_dir: /app
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8888/api >/dev/null"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+    networks: [ds_net]
+
+networks:
+  ds_net:
+    name: jornada_dados_ds_fundamentos_net

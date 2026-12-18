@@ -1,0 +1,34 @@
+=== md
+# Etapa 3 — A régua: baseline e critério
+
+> **Trilha:** 1 · 2 · **3** · 4 · 5 · 6 — roteiro em `trilha/03_a_regua/README.md`.
+
+Antes de treinar qualquer modelo, meça a **régua**: quanto acerta quem **não usa modelo
+nenhum** e sempre chuta a resposta mais comum? É o *baseline*. Um modelo só presta se
+bater essa régua.
+
+Mas cuidado com **onde** você mede. Os pedidos dos últimos 30 dias ainda não têm como
+saber se houve recompra — a janela de 30 dias não fechou. Se você os contar como "não
+comprou de novo", a régua fica torta.
+=== code
+from liga import calc
+
+print("Taxa de recompra em TODOS os pedidos           : %.1f%%" % calc.taxa_recompra_tudo_pct())
+print("Taxa de recompra so nos pedidos MADUROS        : %.1f%%" % calc.taxa_recompra_maduro_pct())
+print("  (maduros = data do pedido ate 30 dias antes do 'hoje' dos dados)")
+print()
+print("Baseline (chutar sempre a classe mais comum), nos maduros: %.1f%%" % calc.baseline_pct())
+=== md
+A taxa nos maduros é maior que na conta com todos: os pedidos recentes, ainda sem a
+janela fechada, puxam a média para baixo de mentira. O baseline honesto usa **só os
+maduros**.
+
+## 🖊️ Sua vez
+
+Abra **`respostas/etapa3.txt`** e preencha:
+
+- **periodo_baseline**: em que período medir o baseline (`so_os_maduros`)
+- **baseline_pct**: a acurácia do baseline, nos maduros (o número acima)
+- **criterio_sucesso_pct**: o critério de sucesso — um número **maior** que o baseline
+
+Depois: `make conferir e=3`
