@@ -107,3 +107,7 @@ artigos_aprofundar:
     - bd043bff50b0
     - 2d597759678c
     - 419e235acc4f
+
+# Desafio Bilingue: artigos em ingles (so ids), no fim de "Para aprofundar".
+desafio_bilingue:
+  - a2aa090632d9
