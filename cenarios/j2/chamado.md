@@ -3,7 +3,7 @@
 **De:** Rafael, da Diretoria
 
 > A taxa de recompra em 30 dias vinha em 40% e, nas últimas semanas, despencou
-> para 6%. Puxei os números por semana em `chamados/j2_semanas.csv`. O modelo
+> para 16%. Puxei os números por semana em `chamados/j2_semanas.csv`. O modelo
 > piorou? Precisamos agir?
 
 **Está resolvido quando:** você aponta a causa certa da queda e diz quantas semanas recentes não dá para usar ainda.

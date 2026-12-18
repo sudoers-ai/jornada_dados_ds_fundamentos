@@ -43,10 +43,10 @@ Esta etapa é de **leitura e decisão**: você não programa. Abra o arquivo
 **`respostas/etapa1.txt`** (na pasta `respostas`) e troque cada "Sua vez" pela
 sua resposta:
 
-- **pergunta**: das três opções, qual os dados conseguem responder?
-- **indicador**: o número que mede o sucesso (mensurável)
-- **prazo_dias**: a janela da previsão, em dias
-- **decisao** e **publico**: escreva, em uma linha cada, a decisão que a previsão apoia e quem a usa
+- `pergunta`: das três opções, qual os dados conseguem responder?
+- `indicador`: o número que mede o sucesso (mensurável)
+- `prazo_dias`: a janela da previsão, em dias
+- `decisao` e `publico`: escreva, em uma linha cada, a decisão que a previsão apoia e quem a usa
 
 Salve o arquivo (`Ctrl + S`).
 

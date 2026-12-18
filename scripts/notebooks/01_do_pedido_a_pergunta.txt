@@ -41,11 +41,11 @@ print("  -> prazo: 30 dias")
 Abra **`respostas/etapa1.txt`** (no JupyterLab, na pasta `respostas`) e troque cada
 "Sua vez" pela sua resposta:
 
-- **pergunta**: qual das três dá para responder com os dados? (`recompra_30d`)
-- **indicador**: o indicador mensurável (`taxa_recompra_30d`)
-- **prazo_dias**: a janela da previsão, em dias
-- **decisao**: a decisão que a previsão apoia (uma frase sua)
-- **publico**: quem usa a decisão (uma frase sua)
+- `pergunta`: qual das três dá para responder com os dados? (`recompra_30d`)
+- `indicador`: o indicador mensurável (`taxa_recompra_30d`)
+- `prazo_dias`: a janela da previsão, em dias
+- `decisao`: a decisão que a previsão apoia (uma frase sua)
+- `publico`: quem usa a decisão (uma frase sua)
 
 Salve o arquivo e confira no terminal:
 
