@@ -20,7 +20,9 @@
 3. Escolha a pergunta, o indicador e o prazo, grave em `chamados/p3.txt` e confira: `make conferir c=p3`
 
 <!-- videos:inicio -->
-## 🎬 Vídeos que ajudam neste chamado
+## 💡 Dica de apoio (grátis)
+
+Esta dica é grátis: o material explica o conceito por trás do chamado, não a resposta.
 
 - [A Importância do Contexto nos Negócios e Modelos Simples](https://www.youtube.com/shorts/SzYp7v8MonU) — corte rápido
 <!-- videos:fim -->

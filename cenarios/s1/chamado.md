@@ -21,7 +21,9 @@
 3. Decida o viés e grave em `chamados/s1.txt`. Confira: `make conferir c=s1`
 
 <!-- videos:inicio -->
-## 🎬 Vídeos que ajudam neste chamado
+## 💡 Dica de apoio (grátis)
+
+Esta dica é grátis: o material explica o conceito por trás do chamado, não a resposta.
 
 - [Como os Vieses Afetam Modelos Previsivos](https://www.youtube.com/shorts/KQkx6nQ5IAk) — corte rápido
 <!-- videos:fim -->

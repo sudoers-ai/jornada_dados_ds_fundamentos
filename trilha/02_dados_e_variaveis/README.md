@@ -15,6 +15,7 @@ Para prever se um cliente volta a comprar, você só pode usar o que já se sabe
 <!-- videos:inicio -->
 ## 🎬 Vídeos desta etapa
 
+- [Desvendando os Tipos de Dados  Guia Completo para Iniciantes](https://www.youtube.com/shorts/fAVSGd-krfk) — corte rápido
 - [Aula 02 - Tipos de Dados](https://www.youtube.com/watch?v=vr0Ku2Bzgqg)
 - [Aula 03 - A importância de saber usar os tipos de dados](https://www.youtube.com/watch?v=TOvULYGOGes)
 <!-- videos:fim -->
