@@ -3,8 +3,9 @@
 #
 #   jupyter    JupyterLab com pandas e scikit-learn: onde voce trabalha
 #
-# Repositorio AUTOCONTIDO: nao depende de nenhum outro repo no ar, e nao usa
-# banco de dados. Os dados ficam em arquivos, na pasta dados/.
+# A imagem vem da FAMILIA 2027.1 da Jornada (ghcr.io/sudoers-ai/liga-jupyter),
+# a mesma de todos os cursos: nada e construido na sua maquina. Os dados ficam
+# em arquivos, na pasta dados/, gerados do MOMENTO canonico da Liga.
 # A porta so fica visivel na sua maquina (127.0.0.1).
 # ==========================================================================
 name: jornada_dados_ds_fundamentos
@@ -12,8 +13,7 @@ name: jornada_dados_ds_fundamentos
 services:
 
   jupyter:
-    build: ./ferramentas
-    image: jornada_dados_ds_fundamentos/jupyter
+    image: ghcr.io/sudoers-ai/liga-jupyter:${FAMILIA}
     container_name: ds_fundamentos_jupyter
     # roda com o SEU usuario: os arquivos que voce salvar continuam seus
     user: "${UID:-1000}:${GID:-1000}"
@@ -25,6 +25,9 @@ services:
     volumes:
       - ./:/app
     working_dir: /app
+    command: ["jupyter", "lab", "--ip=0.0.0.0", "--port=8888", "--no-browser",
+              "--IdentityProvider.token=", "--ServerApp.password=",
+              "--ServerApp.root_dir=/app", "--LabApp.default_url=/lab/tree/notebooks"]
     healthcheck:
       test: ["CMD-SHELL", "curl -fsS http://localhost:8888/api >/dev/null"]
       interval: 5s

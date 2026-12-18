@@ -19,9 +19,15 @@ $(shell [ -f .env ] || cp .env.example .env 2>/dev/null)
 -include .env
 export PORTA_JUPYTER
 
-.PHONY: ajuda verificar subir carregar status derruba limpar logs consertar diagnostico \
+# versao da familia de imagens e do momento de dados (ciclo 2027.1)
+include liga.versao
+export FAMILIA MOMENTO
+
+.PHONY: ajuda verificar instalar subir carregar status derruba limpar logs consertar diagnostico \
         jupyter conferir progresso gabarito refazer cenario dica cenarios \
-        testar-trilha testar-cenarios conferir-docs
+        restaurar-momento conferir-momento atualizar liga-momento-instalado \
+        testar-trilha testar-cenarios conferir-docs testar-docs \
+        testar-sem-solucao testar-com-solucao
 
 ajuda:  ## mostra esta ajuda
 	@echo ""
@@ -39,13 +45,19 @@ ajuda:  ## mostra esta ajuda
 verificar:   ## confere Docker, porta e memoria ANTES de subir
 	@bash scripts/verificar.sh
 
+instalar:    ## baixa a imagem da familia 2027.1 (separado de subir)
+	$(DC) pull
+	@echo "  imagem da familia pronta. Agora: make subir"
+
 subir:       ## sobe o JupyterLab e gera os dados da Liga na primeira vez
-	$(DC) up -d --build
+	$(DC) up -d
 	@echo "aguardando o container ficar pronto..."
 	@bash scripts/esperar.sh
 	@bash scripts/preparar.sh
+	@bash scripts/liga_momento.sh lock
+	@bash scripts/liga_momento.sh aviso
 	@echo ""
-	@echo "  Tudo no ar. Abra o JupyterLab: http://localhost:$${PORTA_JUPYTER:-9141}"
+	@echo "  Tudo no ar. Abra o JupyterLab: http://localhost:${PORTA_JUPYTER:-9141}"
 	@echo "  Primeira vez? Continue em trilha/01_do_pedido_a_pergunta/README.md"
 	@echo "  Voltando?     make status mostra onde voce parou"
 	@echo ""
@@ -72,6 +84,19 @@ consertar:   ## recria o container (NAO apaga nada)
 
 diagnostico: ## junta tudo que o instrutor precisa para te ajudar
 	@bash scripts/diagnostico.sh
+
+# ---------------------------------------------------------------- momento de dados
+restaurar-momento: ## apaga dados/*.csv e gera o momento de novo (SIM=1 pula a confirmacao)
+	@SIM=$(SIM) bash scripts/liga_momento.sh restaurar
+
+conferir-momento:  ## confere que os seus dados batem com o momento do curso
+	@bash scripts/liga_momento.sh conferir
+
+atualizar:   ## troca para a familia/momento novos (recusa com chamado aberto)
+	@bash scripts/liga_momento.sh atualizar
+
+liga-momento-instalado: ## imprime o momento que os seus dados guardam
+	@bash scripts/liga_momento.sh instalado
 
 # --------------------------------------------------------------- trabalho
 jupyter:     ## mostra o endereco do JupyterLab
@@ -124,3 +149,20 @@ testar-cenarios: ## (manutencao) abre, reprova e desfaz cada chamado; s=PASTA te
 
 conferir-docs: ## (manutencao) confere links, alvos make e notebooks
 	@python3 tests/conferir_docs.py
+
+testar-docs: ## (manutencao) confere docs + sentinela da familia de imagens
+	@python3 tests/conferir_docs.py
+	@if [ -f checar_familia.py ]; then python3 checar_familia.py; \
+	 else echo "  (sentinela checar_familia.py ainda nao copiada da familia comum)"; fi
+
+testar-sem-solucao: ## (prova publica) etapas e chamados reprovam sem nada feito + docs
+	@bash scripts/esperar.sh
+	@$(NO_JUPYTER) python tests/testar_trilha.py
+	@$(NO_JUPYTER) python tests/testar_cenarios.py
+	@$(MAKE) --no-print-directory testar-docs
+
+testar-com-solucao: ## (prova privada) aplica SOLUCOES= e confere que aprovam e as erradas reprovam
+	@test -n "$(SOLUCOES)" || (echo "uso: make testar-com-solucao SOLUCOES=<pasta>" && exit 1)
+	@bash scripts/esperar.sh
+	@rm -rf saida/solucoes; mkdir -p saida; cp -r "$(SOLUCOES)" saida/solucoes
+	@$(NO_JUPYTER) python tests/testar_cenarios.py --solucoes saida/solucoes; r=$?; rm -rf saida/solucoes; exit $r
