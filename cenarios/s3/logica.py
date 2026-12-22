@@ -20,8 +20,8 @@ CAMPOS = [
                "os que ficaram."},
     {"chave": "pode_comemorar", "rotulo": "da para comemorar a retencao de 95%?", "kind": "escolha",
      "opcoes": ["sim", "nao"], "correta": "nao",
-     "porque": "os 95% so aparecem porque quem cancelou foi tirado da conta antes; incluindo todos, a "
-               "retencao e bem menor."},
+     "porque": "o relatório deixou clientes de fora da conta; incluindo todos, também quem cancelou, "
+               "a retenção é bem menor."},
 ]
 
 
