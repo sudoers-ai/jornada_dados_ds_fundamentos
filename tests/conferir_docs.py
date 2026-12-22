@@ -12,7 +12,8 @@ O que e conferido:
   4. cada etapa do contrato tem roteiro, notebook e folha de resposta;
   5. os notebooks estao em dia com as fontes em scripts/notebooks/;
   6. os notebooks estao SEM saida (o aluno os recebe limpos);
-  7. nenhum arquivo, alvo do Makefile ou resposta de gabarito (fica so no privado).
+  7. nenhum arquivo, alvo do Makefile ou resposta de gabarito (fica so no privado);
+  8. na trilha, a conferencia de um campo de numero nao mostra o numero esperado.
 """
 import json
 import os
@@ -135,6 +136,18 @@ for mk in ("Makefile", "liga.mk"):
 
 if hasattr(contrato, "gabarito_valor") or any("gabarito" in c for e in contrato.ETAPAS for c in e["campos"]):
     erros.append("liga/contrato.py: a resposta de exemplo voltou (o gabarito fica so no privado)")
+
+# na trilha a resposta e o numero: o erro nao pode mostrar o esperado -------
+from liga import avaliar                                # noqa: E402
+for e in contrato.ETAPAS:
+    for campo in e["campos"]:
+        if campo["kind"] not in ("numero", "numero_maior"):
+            continue
+        chave_ref = campo.get("ref") or campo.get("que_ref")
+        alvo = contrato.refs_extra().get(chave_ref, 4242.5)     # valor inventado para os calculados
+        ok, texto, detalhes = avaliar.checar([campo], {campo["chave"]: "-7"}, lambda k: alvo)[0]
+        if ok or re.search(r"(?<![\d.,])%s(?!\d)" % re.escape("%g" % alvo), " ".join([texto] + detalhes)):
+            erros.append("etapa %d, campo %s: a conferencia mostra o numero esperado" % (e["num"], campo["chave"]))
 
 print("links: %d   comandos make: %d   etapas: %d   notebooks: %d" % (n_links, n_make, n_etapas, n_nb))
 if erros:

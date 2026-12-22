@@ -31,7 +31,7 @@ ETAPAS = [
              "porque": "indicador mensurável é um número que dá para medir: a taxa de recompra em 30 dias."},
             {"chave": "prazo_dias", "rotulo": "o prazo da previsão, em dias", "kind": "numero",
              "ref": "prazo_dias", "tol": 0,
-             "porque": "a ficha precisa de um prazo: a janela da previsão é de 30 dias."},
+             "porque": "a ficha precisa de um prazo."},
             {"chave": "decisao", "rotulo": "a decisão que a previsão apoia", "kind": "preenchido"},
             {"chave": "publico", "rotulo": "quem usa a decisão", "kind": "preenchido"},
         ],
