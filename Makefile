@@ -31,7 +31,7 @@ LIGA_CMD_MOMENTO   := $(DC) exec -T jupyter sh -c 'ls -1 /momento 2>/dev/null | 
 include liga.mk
 
 .PHONY: guarda-apagar ajuda verificar subir carregar status derruba limpar logs consertar diagnostico \
-        jupyter conferir progresso gabarito refazer cenario dica cenarios \
+        jupyter conferir progresso refazer cenario dica cenarios \
         testar-trilha testar-cenarios conferir-docs testar-docs \
         testar-sem-solucao testar-com-solucao
 
@@ -103,15 +103,10 @@ progresso:   ## o seu placar: quantas etapas ja conferiram
 	@bash scripts/esperar.sh
 	@$(NO_JUPYTER) python -m liga.progresso
 
-gabarito:    ## escreve uma resposta que passa numa etapa (make gabarito e=3)
-	@test -n "$(e)" || (echo "uso: make gabarito e=N   (N de 1 a 6)" && exit 1)
-	@bash scripts/esperar.sh
-	@$(NO_JUPYTER) python -m liga.gabarito $(e)
-
 refazer:     ## devolve a folha de uma etapa em branco (make refazer e=3)
 	@test -n "$(e)" || (echo "uso: make refazer e=N   (N de 1 a 6)" && exit 1)
 	@bash scripts/esperar.sh
-	@$(NO_JUPYTER) python -m liga.gabarito --refazer $(e)
+	@$(NO_JUPYTER) python -m liga.refazer $(e)
 
 # ---------------------------------------------------------------- chamados do dia a dia
 cenario:     ## abre um chamado do dia a dia (make cenario c=j1); c=0 desfaz os abertos
@@ -125,7 +120,7 @@ dica:        ## a proxima dica de um chamado (make dica c=j1)
 cenarios:    ## os chamados do dia a dia: abertos, resolvidos e as dicas vistas
 	@bash scripts/cenario.sh listar
 
-testar-trilha: ## (manutencao) reprova com nada feito, aplica o gabarito e confere
+testar-trilha: ## (manutencao) reprova com nada feito e roda os notebooks
 	@bash scripts/esperar.sh
 	@$(NO_JUPYTER) python tests/testar_trilha.py $(args)
 
@@ -158,5 +153,6 @@ testar-sem-solucao: guarda-apagar subir ## (prova publica) etapas e chamados rep
 testar-com-solucao: subir ## (prova privada) aplica SOLUCOES= e confere que aprovam e as erradas reprovam
 	@test -n "$(SOLUCOES)" || (echo "uso: make testar-com-solucao SOLUCOES=<pasta>" && exit 1)
 	@test -d "$(SOLUCOES)" || { echo "A pasta de soluções não existe: $(SOLUCOES)"; exit 1; }
+	@bash scripts/trilha_privada.sh "$(SOLUCOES)" $(NO_JUPYTER) python tests/testar_trilha.py --com-solucao
 	@rm -rf saida/solucoes; mkdir -p saida; cp -r "$(SOLUCOES)" saida/solucoes
 	@$(NO_JUPYTER) python tests/testar_cenarios.py --solucoes saida/solucoes; r=$$?; rm -rf saida/solucoes; exit $$r

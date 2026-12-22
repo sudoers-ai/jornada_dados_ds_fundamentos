@@ -52,7 +52,7 @@ def ler(etapa):
 
 
 def escrever(etapa, valores, cabecalho):
-    """Reescreve a folha com os valores dados (usado pelo make gabarito)."""
+    """Reescreve a folha com os valores dados."""
     os.makedirs(PASTA, exist_ok=True)
     linhas = [cabecalho.rstrip("\n"), ""]
     for chave, valor in valores:

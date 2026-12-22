@@ -11,7 +11,6 @@ repositório (no Windows, no terminal do **Ubuntu**).
 | `make status` | onde eu parei? o serviço e o resumo de cada etapa |
 | `make conferir e=N` | confere a etapa `N` (0 a 6), campo por campo |
 | `make conferir c=j1` | confere um chamado do dia a dia |
-| `make gabarito e=N` | escreve uma resposta que passa na etapa `N` |
 | `make refazer e=N` | devolve a folha da etapa `N` em branco |
 | `make progresso` | o seu placar: quantas etapas já conferiram |
 | `make cenario c=j1` | abre um chamado do dia a dia (`c=0` desfaz) |

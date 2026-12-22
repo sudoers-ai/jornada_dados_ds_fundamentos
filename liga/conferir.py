@@ -51,7 +51,11 @@ def conferir(etapa, silencioso=False):
         if pend:
             print("%s❌ %d item(ns) a corrigir em respostas/etapa%d.txt.%s O texto de cada ❌ diz o que falta."
                   % (R, len(pend), etapa, F))
-            print("   %sTravou? make gabarito e=%d escreve uma resposta que passa.%s" % (C, etapa, F))
+            print("   %s🧭 Travou? Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo "
+                  "resolve. Leia o «Se deu errado» da etapa, rode make conferir e=%d para ver o que falta e peça "
+                  "ajuda na Recepção da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado "
+                  "ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde "
+                  "com uma dica enigmática, nunca com a resposta pronta.%s" % (C, etapa, F))
         else:
             print("%s✅ Etapa %d conferida.%s" % (V, etapa, F))
         print()
