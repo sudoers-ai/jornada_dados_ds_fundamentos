@@ -30,13 +30,16 @@ sudo apt update && sudo apt install -y make git
 
 ## 4. Baixe o repositório
 
-Ainda no Ubuntu, dentro da sua pasta pessoal:
+Ainda no Ubuntu, dentro da sua pasta pessoal, uma linha de cada vez:
 
 ```bash
-cd ~
+mkdir -p ~/jornada
+cd ~/jornada
 git clone https://github.com/sudoers-ai/jornada_dados_ds_fundamentos.git
 cd jornada_dados_ds_fundamentos
 ```
+
+É a mesma pasta do botão **Instalar**, então a Jornada reconhece a cópia. Se ela já estiver aberta, recarregue a página.
 
 > ⚠️ Baixe o repositório **dentro do Ubuntu** (`~/`), não numa pasta do Windows
 > (`/mnt/c/...`): no disco do Windows o Docker fica muito mais lento.
