@@ -1,6 +1,7 @@
 # 🧪 Liga Sudoers — Fundamentos de Data Science para Analytics e IA
 
-<!-- JORNADA_NOME: pendente -->
+> 🗺️ **Na Jornada, este curso é «A IA que a diretoria pediu».** Você faz o trabalho que vem antes do modelo: vira o desejo numa pergunta, mede a régua certa e diz o que a análise não prova.
+> Veja onde ele fica no [Mapa da Jornada](https://sudoers-ai.github.io/#/mapa/jornada_dados_ds_fundamentos) e [como a Jornada funciona](https://sudoers-ai.github.io/#/como).
 
 > Parte da **Jornada de Dados**. A primeira disciplina de Data Science: antes de
 > treinar qualquer modelo, aprender a **fazer a pergunta certa** e a **não se enganar** com
