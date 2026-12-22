@@ -15,7 +15,7 @@
 
 ## Como resolver
 
-1. Os 95% saíram de contar **só os clientes que ficaram**. Mas quem cancelou também era cliente: tirá-los antes infla o número.
+1. O relatório deixou clientes de fora da conta. Mas quem cancelou também era cliente: tirá-los antes infla o número.
 2. Calcule a retenção sobre **todos** os clientes:
    `import pandas as pd; d = pd.read_csv("chamados/s3_clientes.csv"); 100 * (d.status == "ativo").mean()`
 3. Decida e grave em `chamados/s3.txt`. Confira: `make conferir c=s3`
