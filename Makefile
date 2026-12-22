@@ -135,6 +135,7 @@ conferir-docs: ## (manutencao) confere links, alvos make e notebooks
 testar-docs: ## (manutencao) confere docs + sentinela da familia de imagens
 	@python3 tests/conferir_docs.py
 	@python3 checar_familia.py .
+	@python3 tests/test_travou_antes.py
 	@$(MAKE) --no-print-directory conferir-videos
 
 # Guarda: a prova publica apaga e refaz o seu trabalho (respostas/ e chamados/) para testar do zero.
