@@ -255,7 +255,7 @@ def conferir(c):
         return 1
     reads = _ler_folha(arq)
     refs = mod.refs(TRABALHO)
-    resultados = avaliar.checar(mod.CAMPOS, reads, lambda k: refs[k])
+    resultados = avaliar.checar(mod.CAMPOS, reads, lambda k: refs[k], mostrar_numero=True)
 
     print()
     print("  %s%s%s — %s" % (N, c, F, titulo(c)))

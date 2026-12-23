@@ -3,15 +3,16 @@
 Testa a trilha inteira, do jeito que o aluno faria. Ferramenta de quem MANTEM
 o repositorio:
 
-    make testar-trilha                  prova as DUAS regras de uma vez:
+    make testar-trilha                  prova sem solucao:
        1. com as folhas em branco (nada feito), make conferir REPROVA cada etapa;
        2. roda todos os notebooks sem erro;
-       3. com make gabarito, make conferir PASSA em todas as etapas.
+    Com --com-solucao (so no make testar-com-solucao, com a pasta privada):
+       3. com a solucao aplicada, make conferir PASSA em todas as etapas.
     make testar-trilha args="--notebook 03"   roda SO um notebook (sem mexer nas folhas)
 
 As folhas de resposta do aluno sao guardadas antes e devolvidas no fim.
-Falha se algum notebook quebra, se uma etapa PASSA com nada feito, ou se o
-gabarito NAO passa.
+Falha se algum notebook quebra, se uma etapa PASSA com nada feito, ou se a
+solucao NAO passa.
 """
 import glob
 import os
@@ -29,7 +30,7 @@ sys.path.insert(0, RAIZ)
 from liga import contrato, dados           # noqa: E402
 from liga.dados import R, V, F, C          # noqa: E402
 from liga.conferir import conferiu         # noqa: E402
-from liga.gabarito import aplicar, restaurar  # noqa: E402
+from liga.refazer import restaurar         # noqa: E402
 
 RESP = os.path.join(RAIZ, "respostas")
 
@@ -49,6 +50,10 @@ def rodar_notebook(caminho):
 
 
 def main():
+    aplicar = None
+    if "--com-solucao" in sys.argv:
+        from liga.gabarito import aplicar   # vem da pasta privada (trilha_privada.sh)
+
     if not dados.existe():
         print("Gerando os dados da Liga...")
         from gerador import gerar_dados
@@ -87,17 +92,18 @@ def main():
             if not rodar_notebook(caminho):
                 erros.append("notebook %s quebrou" % os.path.basename(caminho))
 
-        # 3) com o gabarito, todas passam
-        print("\n3) com make gabarito, make conferir passa em todas:")
-        passou = 0
-        for e in contrato.ETAPAS:
-            aplicar(e["num"])
-            if conferiu(e["num"]):
-                passou += 1
-                print("  %s✅%s etapa %d conferida com o gabarito" % (V, F, e["num"]))
-            else:
-                erros.append("etapa %d nao passou nem com o gabarito" % e["num"])
-                print("  %s❌%s etapa %d NAO passou com o gabarito" % (R, F, e["num"]))
+        if aplicar:
+            # 3) com a solucao, todas passam
+            print("\n3) com a solucao, make conferir passa em todas:")
+            passou = 0
+            for e in contrato.ETAPAS:
+                aplicar(e["num"])
+                if conferiu(e["num"]):
+                    passou += 1
+                    print("  %s✅%s etapa %d conferida com a solucao" % (V, F, e["num"]))
+                else:
+                    erros.append("etapa %d nao passou nem com a solucao" % e["num"])
+                    print("  %s❌%s etapa %d NAO passou com a solucao" % (R, F, e["num"]))
     finally:
         if os.path.isdir(RESP):
             shutil.rmtree(RESP)
@@ -110,8 +116,8 @@ def main():
         for x in erros:
             print("   -", x)
         return 1
-    print("%s✅ Trilha ok: %d etapas reprovam com nada feito e passam com o gabarito.%s"
-          % (V, len(contrato.ETAPAS), F))
+    print("%s✅ Trilha ok: %d etapas reprovam com nada feito%s.%s"
+          % (V, len(contrato.ETAPAS), " e passam com a solucao" if aplicar else "", F))
     return 0
 
 

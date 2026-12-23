@@ -55,7 +55,7 @@ com os próprios olhos, por que um modelo com "AUC de 0,99" pode ser um desastre
 3. **A conferência pede a sua decisão.** `make conferir e=N` lê a folha e diz, campo a
    campo, o que está certo. Enquanto houver "Sua vez", ela reprova: subir o ambiente não
    basta.
-4. **Travou?** `make gabarito e=N` escreve uma resposta que passa, para você comparar.
+4. 🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se deu errado» da etapa, rode `make conferir e=N` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
 
 ---
 

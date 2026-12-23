@@ -12,7 +12,7 @@ Cada campo tem um TIPO, que diz como a conferencia o avalia:
   lista         um conjunto (separado por virgula) igual ao de referencia
 
 Os valores de referencia (numeros e listas) vem de liga/calc.py, calculados
-dos dados. O make gabarito escreve, em cada folha, uma resposta que passa.
+dos dados.
 """
 
 ETAPAS = [
@@ -31,11 +31,9 @@ ETAPAS = [
              "porque": "indicador mensurável é um número que dá para medir: a taxa de recompra em 30 dias."},
             {"chave": "prazo_dias", "rotulo": "o prazo da previsão, em dias", "kind": "numero",
              "ref": "prazo_dias", "tol": 0,
-             "porque": "a ficha precisa de um prazo: a janela da previsão é de 30 dias."},
-            {"chave": "decisao", "rotulo": "a decisão que a previsão apoia", "kind": "preenchido",
-             "gabarito": "a quem oferecer um cupom de recompra"},
-            {"chave": "publico", "rotulo": "quem usa a decisão", "kind": "preenchido",
-             "gabarito": "o time de CRM, que dispara o cupom"},
+             "porque": "a ficha precisa de um prazo."},
+            {"chave": "decisao", "rotulo": "a decisão que a previsão apoia", "kind": "preenchido"},
+            {"chave": "publico", "rotulo": "quem usa a decisão", "kind": "preenchido"},
         ],
     },
     {
@@ -100,8 +98,7 @@ ETAPAS = [
             {"chave": "auc_honesto", "rotulo": "o AUC honesto, sem as colunas que vazam", "kind": "numero",
              "ref": "auc_honesto", "tol": 0.05,
              "porque": "tirando as colunas que vazam, o AUC cai do 0,99 anunciado para um valor honesto."},
-            {"chave": "explicacao", "rotulo": "por que o AUC era alto demais", "kind": "preenchido",
-             "gabarito": "o modelo usava colunas que carregavam a resposta; em produção elas não existem na hora da compra"},
+            {"chave": "explicacao", "rotulo": "por que o AUC era alto demais", "kind": "preenchido"},
         ],
     },
     {
@@ -119,8 +116,7 @@ ETAPAS = [
             {"chave": "reproduz_igual", "rotulo": "gerar duas vezes dá o mesmo resultado?", "kind": "escolha",
              "opcoes": ["sim", "nao"], "correta": "sim",
              "porque": "sem relógio nem download em tempo de execução, duas gerações são idênticas."},
-            {"chave": "verificar_na_ia", "rotulo": "o que conferir numa análise que a IA gerou", "kind": "preenchido",
-             "gabarito": "se os números batem com os dados e se nenhuma coluna usada vem do futuro"},
+            {"chave": "verificar_na_ia", "rotulo": "o que conferir numa análise que a IA gerou", "kind": "preenchido"},
         ],
     },
 ]
@@ -144,23 +140,6 @@ def valor_referencia(ref):
     if ref in extra:
         return extra[ref]
     return calc.referencias()[ref]
-
-
-def gabarito_valor(campo):
-    k = campo["kind"]
-    if k == "escolha":
-        return campo["correta"]
-    if k == "preenchido":
-        return campo["gabarito"]
-    if k == "numero":
-        v = valor_referencia(campo["ref"])
-        return ("%g" % v)
-    if k == "numero_maior":
-        v = valor_referencia(campo["que_ref"])
-        return ("%g" % (round(v + 5, 1)))
-    if k == "lista":
-        return ", ".join(valor_referencia(campo["ref"]))
-    raise ValueError(campo)
 
 
 def modelo_texto(etapa):

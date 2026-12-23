@@ -68,8 +68,7 @@ A conferência lê a sua folha `respostas/etapa4.txt` e diz, campo a campo, o qu
 já está certo e o que falta. Enquanto houver "Sua vez", ela **reprova**: é assim que
 sabemos que a etapa pede uma decisão sua, e não só o ambiente no ar.
 
-> Travou num campo? `make gabarito e=4` escreve uma resposta que passa, para você
-> comparar com a sua.
+> 🧭 **Travou?** Não há gabarito para baixar: os tokens de conhecimento vêm do que você mesmo resolve. Leia o «Se deu errado» da etapa, rode `make conferir e=4` para ver o que falta e peça ajuda na **Recepção** da Liga (o grupo em que você entra pelo link que o Cogno te envia no privado ao entrar na Liga): cole essa saída e marque o Oráculo. Os colegas ajudam, e o Cogno responde com uma dica enigmática, nunca com a resposta pronta.
 
 ## 🆘 Se deu errado
 

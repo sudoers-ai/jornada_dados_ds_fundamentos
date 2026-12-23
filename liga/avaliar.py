@@ -20,8 +20,12 @@ def _conjunto(texto):
     return {p.strip().lower() for p in str(texto).split(",") if p.strip()}
 
 
-def checar_campo(campo, reads, ref):
-    """Devolve (ok, texto, detalhes). detalhes é uma lista de linhas extra."""
+def checar_campo(campo, reads, ref, mostrar_numero=False):
+    """Devolve (ok, texto, detalhes). detalhes é uma lista de linhas extra.
+
+    Nos campos de número, o valor esperado só entra no texto com
+    mostrar_numero=True (os chamados). Na trilha a resposta é o próprio
+    número, então o texto diz apenas que não bateu."""
     chave, rotulo, kind = campo["chave"], campo["rotulo"], campo["kind"]
     if chave not in reads:
         return False, "%s: ainda não respondido (campo %s)" % (rotulo, chave), []
@@ -43,7 +47,9 @@ def checar_campo(campo, reads, ref):
         if v is None:
             return False, '%s: "%s" não é um número' % (rotulo, valor), []
         if abs(v - alvo) > campo.get("tol", 0) + 1e-9:
-            return False, "%s: %s, esperado perto de %g" % (rotulo, valor, alvo), [campo["porque"]]
+            texto = ("%s: %s, esperado perto de %g" % (rotulo, valor, alvo) if mostrar_numero
+                     else "%s: %s ainda não bate" % (rotulo, valor))
+            return False, texto, [campo["porque"]]
         return True, "%s: %s" % (rotulo, valor), []
 
     if kind == "numero_maior":
@@ -52,7 +58,9 @@ def checar_campo(campo, reads, ref):
         if v is None:
             return False, '%s: "%s" não é um número' % (rotulo, valor), []
         if not v > alvo:
-            return False, "%s: %s não é maior que %g" % (rotulo, valor, alvo), [campo["porque"]]
+            texto = ("%s: %s não é maior que %g" % (rotulo, valor, alvo) if mostrar_numero
+                     else "%s: %s ainda não bate" % (rotulo, valor))
+            return False, texto, [campo["porque"]]
         return True, "%s: %s" % (rotulo, valor), []
 
     if kind == "lista":
@@ -72,5 +80,5 @@ def checar_campo(campo, reads, ref):
     raise ValueError(kind)
 
 
-def checar(campos, reads, ref):
-    return [checar_campo(c, reads, ref) for c in campos]
+def checar(campos, reads, ref, mostrar_numero=False):
+    return [checar_campo(c, reads, ref, mostrar_numero) for c in campos]
